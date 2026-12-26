@@ -1,0 +1,15 @@
+* text=auto
+*.woff2 binary
+*.png binary
+*.webp binary
+*.gif binary
+*.gz binary
+python/*.js -diff linguist-vendored
+voice/*.js -diff linguist-vendored
+rlang/*.js -diff linguist-vendored
+read/*.js -diff linguist-vendored
+llm/*.js -diff linguist-vendored
+lib/* linguist-vendored
+content/*.js linguist-documentation
+js/walk-py.js linguist-generated
+*.ipynb linguist-documentation=false
