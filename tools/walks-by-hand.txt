@@ -1,0 +1,247 @@
+@@px-uv 0
+1|Makes a new folder «my-project» with everything a Python project needs.
+2|Goes into this folder. «cd» means: change directory.
+3|Fetches two packages and writes down exactly which versions you got.
+4|Runs your program with exactly these packages.
+@@py-packaging 1
+1|A note: this is the name of the file. It is the visiting card of a Python project.
+2-6|Who am I? The name, the version, which Python I need, and which other packages I need.
+8-9|Makes a command. When somebody types «my-tool», Python runs the function «main» from the file «my_tool/cli.py».
+11-13|Says which tool packs everything into one file that others can install.
+@@sx-constraints 0
+1|Makes a new table called «orders».
+2|A number for each order. PRIMARY KEY: every number may appear only once and never be empty.
+3|Who bought it. NOT NULL: it may not be empty. REFERENCES: this customer must really exist in the table «customers».
+4|The price. CHECK is a rule: a price of 0 or below is refused by the database.
+5|The end of the table.
+@@sx-isolation 0
+1|Takes one ticket away: the new number is the old number minus 1.
+2|Only for show number 7, and only if there is still a ticket. Checking and taking happen in one single step, so nobody can get in between. If no row was changed, it was sold out.
+@@sx-savepoint 0
+1|From here on, all changes belong together.
+2|The first order goes in: a cup.
+3|Puts a bookmark called «a».
+4|This one fails, because the number 1 is already used.
+5|Goes back to the bookmark. The mistake is gone, the cup is still there.
+6|Saves everything for good.
+@@sx-merge2 0
+1|Tries to put 5 cups into the stock list.
+2|If there is already a row for «cup», it is not doubled. Its number is replaced instead. «excluded» stands for the new values that did not fit in.
+4|The same idea in large data warehouses: compare the stock list «s» with the news «x», item by item.
+5|The item is already in the list: write the new number.
+6|The item is not in the list yet: add a new row.
+@@terminal 1
+1|Lists the files in the folder «data», with sizes that people can read, such as 4M.
+2|Shows the first 3 lines of the file. So you see the column names without opening all of it.
+3|Counts the lines. That is about the number of rows.
+4|Counts the lines in which the word “refund” appears.
+6|Five small tools in a row. The bar «|» hands the result on: take column 3, sort it, count equal ones, sort by the count, show the top 5.
+8|Stores a secret word for the programs you start now. It does not stand in your code.
+9|Starts a long program that goes on when you close the window. What it says goes into the file «train.log».
+10|Shows the end of this file and keeps showing new lines.
+11|Finds the running program and its number. Then stops the program with this number.
+12|Shows how busy the graphics card is and how much of its memory is full.
+13|Shows how full the disk is, and which folders fill it.
+@@envs 2
+1|Makes a new project folder and goes into it.
+2|Fetches two packages and writes down the exact versions.
+3|Runs the program with exactly these versions.
+4|A colleague types only this and gets the same setup.
+6|The older way: makes a private place for packages in the folder «.venv» and switches it on.
+7|Fetches everything that is listed in the file.
+8|Writes down what is installed now, so that others can fetch the same.
+@@docker 2
+1|A note: this text is the file with the name «Dockerfile», the recipe for the box.
+2|Begins with a small Linux that already has Python. This first box is only for building, so it gets the name «build».
+3|From now on we work in the folder «/app» inside the box.
+4|Copies only the list of packages.
+5|Installs the packages. This takes long, but Docker remembers it as long as the list does not change.
+7|Begins a second, clean box. Only this one is shipped.
+8|Makes a user without special powers.
+9|Takes the finished packages over from the first box. The tools for building stay behind.
+10-12|Copies your program and the trained model into the box.
+13|From here on, everything runs as the user without special powers.
+14|Docker asks regularly: are you well? If the answer does not come, the box counts as ill.
+15|What happens when the box starts: the web server runs your app and listens on door 8000.
+17-20|How to use it: build the box, start it and connect door 8000, read what it says, look inside.
+@@cicd 2
+1|A note: the file must lie in exactly this folder. GitHub looks for it there.
+2|The name you see on the page.
+3|When does it run? Each time somebody uploads code or asks to take over a change.
+4-6|One job called «test». GitHub lends you a fresh Linux computer for it.
+7|Now the steps, one after the other. If one fails, everything stops and the sign turns red.
+8|Fetches your code.
+9|Gets the tool «uv» ready.
+10|Installs exactly the packages of your project.
+11|Looks for careless mistakes in the code.
+12|Runs all tests.
+13|A tiny training with 1,000 rows. It only checks that the whole way still runs.
+14|Compares the new model with the one that is in use now.
+@@rx-dockersmall 0
+1|Begins with a small Linux that already has Python.
+2|Copies only the list of packages. It seldom changes.
+3|Installs them. Docker remembers this step, so next time it takes no time.
+4|Copies your code last, because it changes every day.
+5|What runs when the box starts.
+@@kubernetes 3
+1-2|Says what this is: a deployment, that is a wish list for a program that shall always run.
+3|Its name is «risk».
+5|Always keep three copies running. If one dies, a new one is started by itself.
+6-8|How Kubernetes recognises its own copies: they carry the label «app: risk».
+9-12|What runs in each copy: this image, version 1.4.
+13|How much it needs and how much it may take at most: half a processor, and up to 1 GB of memory.
+14|Before visitors come, Kubernetes asks at «/health»: are you ready? Only then the copy gets work.
+@@pr-notes 1
+1|The file has the name «AGENTS.md». AI helpers read it before they begin.
+2|How to start the program and how to test it, and how long this takes.
+3|A fact one cannot guess from the code: money is counted in cents.
+4|Where new code belongs, and which folder must be left alone.
+5|A trap that has already cost somebody an afternoon.
+6|What must be done before the helper may say “finished”.
+@@r-tidy 0
+1|Fetches the package «dplyr», which works with tables.
+2|Begins with the table «mtcars»: 32 cars. The sign «|>» means: and then.
+3|Then keep only the cars with more than 100 horse power.
+4|Then add a new column: the weight in kilograms.
+5|Then make a heap for each number of cylinders.
+6|Then one line per heap: how many cars, mean miles per gallon, the heaviest car.
+7|Then sort: the most economical heap first.
+8-11|The answer. Fewer cylinders go further with one gallon.
+@@r-gg 0
+1|Fetches the package «ggplot2» for charts.
+2|Which table, and what goes where: weight to the right, miles per gallon upwards, colour by cylinders.
+3|Draws one point for each car. The «+» means: and on top of it.
+4|Draws the best straight line through each colour, without the grey band.
+5|Makes two pictures side by side: automatic and manual.
+6|Title and names for the axes.
+7|A quiet look without a grey background.
+@@r-dplyr 0
+1|Fetches the package «dplyr».
+2|Begins with the table «mtcars». The sign «|>» means: and then.
+3|Then keep only cars with more than 100 horse power.
+4|Then add the column «kmpl»: kilometres per litre.
+5|Then make a heap for each number of cylinders.
+6|Then one line per heap: how many, and the mean.
+7|Then sort, the largest first.
+@@r-ggmore 0
+1|Fetches the package for charts.
+2|Which table, and what goes where: weight to the right, miles per gallon upwards.
+3|One point per car.
+4|The best straight line through the points.
+5|One small picture for each number of cylinders.
+6-7|The title says the message, not only the topic. Then the names of the axes with their units.
+@@rr-colorsgg 0
+1|Fetches the package for charts.
+2|Year to the right, value upwards, one line per country. The colour only asks: is it India, yes or no?
+3|Draws the lines.
+4|Chooses the two colours: grey for all others, red for India. No legend, because the title can say it.
+@@rr-facetgg 0
+1|Month to the right, sales upwards.
+2|First draws the lines of all shops in light grey into every picture. For this it uses a copy of the table without the column «shop».
+3|Then draws the own line of each shop in blue on top.
+4|Makes one small picture per shop.
+@@rr-renv 0
+1|Gives this project its own shelf for packages.
+2|Writes down which version of each package you use now.
+3|A year later, or at a colleague's: fetches exactly these versions again.
+@@rr-httr 1
+1|Fetches the package for asking web addresses.
+2|Prepares a question to this address.
+3|Adds the town, says “try up to three times”, and sends it.
+4|Turns the answer into an R table or list.
+@@rr-dbi 0
+1|Opens a line to the database file «shop.db».
+2|Written like dplyr, but the database does the work: heaps by town, add up. «collect» then fetches only the small result.
+3|Or write SQL yourself. The «?» is filled safely with the 7, so nobody can smuggle in commands.
+@@r-report 0
+1-6|The head of the report: title, form, and a value that one can change from outside, here the month.
+7|Ordinary text. The part between the backticks is worked out by R, so the number is always right.
+9-13|A piece of R code inside the report. The lines with «#|» hide the code and give the picture a caption.
+14|How to make the finished page, here for another month.
+@@r-tidyeval 0
+1|Fetches the package «data.table», which is made for speed.
+2|Reads a large file very quickly.
+3|Three places in the brackets: which rows, what to work out, by which groups. Then sorted by the sum, the largest first.
+4|Adds a column without copying the table.
+6|Fetches «arrow» for very large files, and «dplyr».
+7|Points to a folder full of files. Nothing is read yet.
+8-10|What we want: only 2026, one sum per shop.
+11|Now the work begins, and only the small result comes into the memory.
+@@rr-parallel 0
+1|Fetches the package that shares out work.
+2|Starts four more R sessions as workers.
+3|Gives them 1,000 jobs. The seed setting makes sure that every worker has good chance numbers of its own.
+@@rr-roxy 0
+1|The title of the help page. The sign «#'» makes it part of the documentation.
+2|What goes in: a text.
+3|What comes out: a number, or NA if there was none.
+4|An example that people can copy.
+5|Others may use this function.
+6|The function itself. From the inside out: throw away everything except digits, comma, point and minus. Turn the comma into a point. Turn the text into a number.
+@@rr-shinyreact 0
+1|The brain of the app. «input» is what people set, «output» is what they see.
+2|A part of the table that renews itself whenever the slider «from» moves.
+3|Shows how many rows are left. Note the brackets: «part()» means “the present result”.
+4|Draws a histogram of the prices of the same part.
+@@rr-tidyeval 0
+1|Makes a function of our own. «col» stands for the name of a column.
+2|The double braces say: use the column that was given, not a column called “col”.
+4|Uses it: count the orders for each town.
+@@r-pkg 0
+1|Makes a new folder with everything an R package needs.
+3-6|The help page: what it does, what goes in, what comes out, and that others may use it.
+7|The function: glues “Hello”, the name and “!” together.
+9-11|A test: for Ana exactly this sentence must come out. If somebody breaks the function later, it rings.
+12-13|Commands for building the help pages, running the tests and checking everything.
+@@r-shiny 0
+1|Fetches the package for web apps.
+2-5|What one sees: a slider from 1 to 50 that begins at 5, and a place for a chart.
+6|The brain of the app.
+7-9|The chart. It throws «input$n» dice, adds them up, does this 2,000 times and draws how often each sum came. When the slider moves, it is drawn anew.
+11|Puts both parts together and starts the app.
+@@bi-dax 0
+1|A new column: for each row, pieces times price. It is worked out once and stored.
+3|A measure: goes through the rows you see at the moment, multiplies in each one, and adds up. SUMX means: row by row, then sum.
+4|Adds up the column «Cost», again only for what is visible.
+5|Profit divided by revenue. DIVIDE is careful: if the bottom is 0, no error appears.
+@@bi-time 0
+1|Revenue from the first of January up to the date you look at.
+2|The same period, moved back by one year.
+3|How much more or less than last year, as a share.
+@@bi-calc 0
+1|Adds up all amounts that are visible at the moment.
+2|The same sum, but the filter for the city is set to Austin, whatever you clicked.
+3|The same sum for all shops: the filter on shops is taken off.
+4|Your part of the whole: revenue of what you see, divided by the revenue of all shops.
+@@bi-row 0
+1|For each date: add up everything up to and including this date.
+2|Which place does this product have among all products, if you sort by revenue?
+@@bi-lod 0
+1|For each customer: the earliest order date. FIXED means: no matter what the chart shows.
+2|First the sum per customer, then the average of these sums.
+3|The sum without dividing by shop, so each shop can be compared with the total.
+@@bi-rls 0
+1|A rule for the rows: show only those in which the manager is the person who is logged in.
+@@kx-cli 0
+1|Lists what lies in the cloud folder «my-reports».
+2|Copies a file from your computer into the cloud.
+3|Makes the cloud folder equal to yours, but leaves out files that end with «.tmp». «--dryrun» means: only show what would happen.
+@@cl-bqml 0
+1|Makes a model and stores it in the database under this name.
+2|Which kind of model: yes or no. And which column holds the right answers: «left_us».
+3|The examples from which it learns: old customers up to June.
+5|Asks how good the model is.
+6|Lets it guess for the customers of today: how likely is it that each of them leaves?
+@@cl-dbx 0
+1|Says that this cell is written in SQL.
+2|Adds up the amounts per city. The address has three parts: catalogue, folder, table.
+4|Sends each review to a language model and stores its answer in the column «angry».
+5|Only for the first 10 reviews. Every question costs money.
+@@zx-unixpipe 0
+1|Five small tools in a row. Keep lines with “ 500 ” (errors), take the seventh word (the page), sort, count equal ones, sort by the count, show the top 5.
+@@py-modules 2
+@@px-gitrebase 0
+1|Goes to your own branch, the line with your changes.
+2|Takes your changes off and puts them on the end of the newest main line.
+3|Uploads the rewritten line. The careful form stops if somebody else has uploaded something in the meantime.
+4|Begins the search for the change that broke something. You say “good” or “bad”, Git halves what is left.
