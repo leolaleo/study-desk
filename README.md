@@ -15,6 +15,8 @@ I designed Study desk to prepare myself for real data work. It holds 2,308 lesso
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
 
+<sub>The progress in the pictures is example data.</sub>
+
 ## Finished, and it works offline
 
 Version 1.0 is complete. You can use it right now, in two ways:

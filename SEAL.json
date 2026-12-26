@@ -1,8 +1,8 @@
 {
  "project": "Study desk",
  "author": "Abhirami Kathirvel",
- "date": "2026-12-26T17:54:59+00:00",
- "seal": "19f5ac84fc616a871677d48fbf3d726b164e4b561f6b3d6f8d7148cbacd51cda",
+ "date": "2026-12-26T18:03:25+00:00",
+ "seal": "5983e98c73076de17e0c17c03c2d16ca452bac4dcaeca8139712a9d06bfbef38",
  "files": {
   "content/bi-hundred.js": "ddc700c9c608e12c0ac834d3ca241e5591ea1284e2ec968918b9bef1296981a6",
   "content/bio-hundred.js": "c2f1f70a160a77a3a91271afaa7f8b9ffae231a3fd311c60dfe97ce93dc1f4a7",
@@ -205,7 +205,7 @@
   "js/walk-py.js": "1b00968f257b86fc3b6851244947be00f138e0440c45b11a1057c0c2da371b2b",
   "js/workshop.js": "05fc54d37dc75b4e589a281d8cc0ea2e02a3e3c5f752a3fae3ca888f8eebae48",
   "index.html": "94fab00c24af59919d76afd6d01130716ee26b0974448e95c3903c6b7f1e2d98",
-  "README.md": "686aeb71d55beecf0f55ec238c0b57f63c7af3ad148010ae9f26f57b03c0db44",
+  "README.md": "e7647c9f0cfc176db737e09137ebd1721d0c1eceda168573165666709a96e780",
   "LICENSE": "80b9f023e570b739ab2e1fca450de77c7d9b4e1e3a886746a8341f3e3fb62377",
   "tools/check-teacher.js": "02665bf0275c21ce04f25c9879b2cc636f286b1c5d154d2de3a9319ba856b992",
   "tools/check.js": "2f03c51c537dcd77e481b54a7c3ece72161a3bc632c7cb17b58ccd46f7a2bdc6",
