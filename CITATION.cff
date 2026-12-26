@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you mention this project, please use this entry."
+title: "Study desk: Data and AI"
+type: software
+authors:
+  - family-names: "Kathirvel"
+    given-names: "Abhirami"
+date-released: 2026-12-24
+license-url: "LICENSE"

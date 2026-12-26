@@ -1,0 +1,30 @@
+Study desk
+Copyright (c) 2026 Abhirami Kathirvel. All rights reserved.
+
+This is not an open source licence. You may read the source, but it stays the
+author's work.
+
+You may, for free:
+  1. open and use the study desk to learn, on your own devices,
+  2. show it to others with the author's name visible,
+  3. quote short parts of a lesson, with the name "Abhirami Kathirvel" and a
+     link to the original project,
+  4. fork the repository inside GitHub, as the GitHub terms allow.
+
+You may not, without written permission from the author:
+  1. publish, host, sell or pass on copies, whole or in large parts,
+  2. publish changed versions, or use the lessons, drawings, problems or the
+     game "Little Planets" in another product or course,
+  3. remove, hide or change the author's name, this notice, or the marks in
+     the page, the code, the certificate and the game,
+  4. present the project, or a part of it, as your own work,
+  5. use the lessons to train or test a model for others.
+
+To ask for permission, open an issue in the original repository.
+
+Parts made by others keep their own licences, which this text does not change
+or limit. They are listed in NOTICE.md: Python and its packages, R, SQLite, the
+fonts, the voices, the text recognition and the small language model.
+
+The project is provided "as is", without warranty of any kind. The author is
+not liable for any damage that comes from using it.
