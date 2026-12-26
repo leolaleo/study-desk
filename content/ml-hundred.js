@@ -1351,6 +1351,7 @@ for k in sorted(set(s[B]))[::2]:
         int((s[B] == k).sum()),
     )
 ~~~
+In scikit-learn 1.10 and newer, «penalty="l1"» is written «l1_ratio=1». The desk runs an older version, so the code here uses the old name.
 % The recipe on the packet: 3 lines. The cookbook for professionals: 400 pages. For Tuesday evening the packet is enough.
 ! Rounding changes the result. Always test the rounded card itself.
 ? When is it the better choice? || In an emergency, without a computer, when a judge or patient wants to see the reason, or when the large model is only a little better.

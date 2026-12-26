@@ -1,0 +1,5 @@
+# the same versions as in python/, so that the check runs what the reader runs
+numpy==2.0.2
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.6.1

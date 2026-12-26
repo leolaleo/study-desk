@@ -1,6 +1,6 @@
 """Runs the Python code of every lesson and checks every practice solution.
 
-    pip install numpy pandas scipy scikit-learn
+    pip install -r tools/requirements.txt   (Python 3.12, the versions that ship with the desk)
     python tools/check_code.py              all of it
     python tools/check_code.py py-loops     only these ids
 """

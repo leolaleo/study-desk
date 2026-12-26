@@ -191,7 +191,8 @@ The first three run on GitHub after each change. How the content was read and co
 ```sh
 node tools/check.js
 node tools/check-teacher.js
-pip install numpy pandas scipy scikit-learn && python tools/check_code.py
+pip install -r tools/requirements.txt    # Python 3.12, the versions that ship with the desk
+python tools/check_code.py
 ```
 
 **The evaluation:**
