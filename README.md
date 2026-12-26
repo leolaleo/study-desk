@@ -4,7 +4,7 @@
 
 Study desk is a learning app for data and AI that runs entirely in the browser. 2,308 lessons in 21 subjects, 825 coding and SQL problems, a teacher you can talk to, and a small game whose planets obey the ideas from your lessons. No account, no server, no internet: Python, R, SQL, the voice and even a small language model run on your own computer.
 
-**[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Does it work? The measurements](#does-it-work) · [How it was built](#how-it-was-built) · [Run it](#run-it)
+**[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Does it work? The measurements](#does-it-work) · [Design decisions](#design-decisions) · [Run it](#run-it)
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
 
@@ -15,8 +15,8 @@ Study desk is a learning app for data and AI that runs entirely in the browser. 
 | **Machine learning and search** | [evaluation/evaluation.ipynb](evaluation/evaluation.ipynb) | A search engine tested on 3,257 questions against BM25, TF-IDF, character n-grams and LSA. The first version lost. The notebook shows why, and what changed |
 | **Evaluating language models** | [content/missions.js](content/missions.js), [evaluation/run_prompts.py](evaluation/run_prompts.py) | 22 tasks where code decides whether an answer is right: valid JSON, exact format, working function, prompt injection |
 | **Data analysis and SQL** | [evaluation.ipynb, section 5](evaluation/evaluation.ipynb), [js/streak.js](js/streak.js) | An error analysis in SQL, and the definition of a metric that is hard to cheat: what counts as a minute of study? |
-| **AI agents** | [How it was built](#how-it-was-built) | How a coding agent was directed, and the checks its work had to pass |
-| **Front end and product** | [the live page](https://leolaleo.github.io/study-desk/), [js/planets-ideas.js](js/planets-ideas.js) | Plain JavaScript without a framework, 32 break games, and a physics game drawn on a canvas |
+| **Product thinking** | [Design decisions](#design-decisions) | Which problems shaped the desk, what was removed again, and what has to pass before a change counts |
+| **Front end** | [the live page](https://leolaleo.github.io/study-desk/), [js/planets-ideas.js](js/planets-ideas.js) | Plain JavaScript without a framework, 32 break games, and a physics game drawn on a canvas |
 
 ## Machine learning you can walk on
 
@@ -155,20 +155,28 @@ A few pieces worth reading:
 | [`js/streak.js`](js/streak.js) | Honest study time: the clock stops in another tab, after four quiet minutes, and asks a question if only the mouse has moved |
 | [`js/planets.js`](js/planets.js) | Gravity on round worlds, on a canvas, without a game engine |
 
-## How it was built
+## Design decisions
 
-I designed Study desk and directed it: what it should do, how it should feel, what a beginner must understand, and what was not good enough. A coding agent (Claude) wrote most of the code and drafted the lessons from those instructions. The project grew in rounds:
+I wanted one place that prepares me for real data work: to learn, practise, test myself and understand. These are the decisions that shaped it, and the problems behind them.
 
-```mermaid
-flowchart LR
-  A["I use the desk<br/>and write down what bothers me"] --> B["Wishes and rules<br/>for the next round"]
-  B --> C["The agent<br/>plans and builds"]
-  C --> D{"Checks"}
-  D -- "something fails" --> C
-  D -- "all pass" --> A
-```
+| The problem I saw | What I decided | What it became |
+|---|---|---|
+| Learning sites need an account, a connection and often a paid model | Everything must run without internet and without an online model | Python, R, SQL, the voices and a small language model are packed into the page |
+| Study timers count time when nobody is studying | Time only counts while the page is really in use | The timer pauses when you change the tab, and the streak needs real minutes |
+| Games in learning apps pull people away from learning | The game is a reward: it opens after seven days in a row, and it may not look like any game I know | Planets where k-means or gradient descent is the law of nature |
+| Explanations of code repeat the code in words | A complete beginner must understand it, also what a library is *for* | Line by line, with the value each line produced, and a bubble for every name |
+| Reading about prompts teaches little | You write a prompt and see a real answer | A prompt lab with 22 tasks that are checked by code |
+| It is easy to forget the break | After the focus time the page itself tells you to rest | The screen goes dark and offers a break |
 
-An agent can write 2,000 lessons. It can also write 2,000 mistakes, quickly and with confidence. So the interesting work was deciding what "done" means:
+**What I took out again.** Knowing what to remove was as important:
+
+* **A human face for the teacher.** It was disturbing to look at. Now she is only a voice.
+* **The translation.** It covered only a part of the page. I prefer a complete product in one language to a half-finished one in many.
+* **The fast camera in the game.** It caused dizziness and tired eyes. Everything moves slowly now.
+
+### What has to pass before a change counts
+
+With 2,308 lessons, "looks fine" is not enough, so everything that can be tested is tested:
 
 | Check | What it catches |
 |---|---|
@@ -176,9 +184,10 @@ An agent can write 2,000 lessons. It can also write 2,000 mistakes, quickly and 
 | [`tools/check_code.py`](tools/check_code.py) | 2,230 pieces of Python: every example runs, every model solution passes its own tests |
 | [`tools/check-teacher.js`](tools/check-teacher.js) | whether she finds known lessons and admits when a topic is not there |
 | [`evaluation/`](evaluation/) | whether the search is better than a method from the textbook. It was not, until this check existed |
-| Using it | everything no program finds: a face that was disturbing, a world that made dizzy, an explanation that was true and useless |
 
 The first three run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
+
+**Tools:** plain JavaScript, HTML and CSS, Python for the evaluation, GitHub Actions for the checks. The code and the lesson drafts were written with an AI coding assistant (Claude), to my design and requirements.
 
 ## Run it
 
