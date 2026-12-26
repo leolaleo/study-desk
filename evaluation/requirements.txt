@@ -1,0 +1,8 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+duckdb
+notebook
+playwright   # only for run_prompts.py
