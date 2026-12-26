@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Study desk. Copyright 2026 Abhirami Kathirvel. All rights reserved. See LICENSE. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data and AI study desk</title>
+<meta name="author" content="Abhirami Kathirvel">
+<meta name="copyright" content="2026 Abhirami Kathirvel. All rights reserved.">
+<meta name="description" content="A study app for spreadsheets, Python, R, data, SQL, statistics, machine learning, deep learning, language, vision, cloud, BI, time series, health data and AI. 2308 lessons with diagrams, runnable code and quizzes, 825 coding and SQL problems, a voice teacher you can talk with, a study timer and 32 break games. Works offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Study desk"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple.png">
+<link rel="stylesheet" href="css/style.css">
+<script>try { if (JSON.parse(localStorage.getItem('desk.v1')).set.theme === 'light') document.documentElement.classList.add('light'); } catch {}</script>
+</head>
+<body>
+<div class="unzip" style="font:18px/1.6 sans-serif;max-width:640px;margin:40px auto;padding:24px;border:3px solid #d90;background:#fff8e0;color:#222"><b>This page cannot find its other files.</b><br>You probably opened it from inside the zip. Close it, right-click the zip file, choose <b>Extract All</b>, open the new folder and double-click <b>index.html</b> there.</div>
+<header class="top">
+  <a class="brand" href="#study" aria-label="Study desk, start page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.200"/><circle cx="12" cy="4" r="2.200"/><circle cx="19" cy="7" r="2.200"/><circle cx="6" cy="14" r="2.200"/><circle cx="13" cy="12" r="3.200" class="a"/><circle cx="19" cy="16" r="2.200"/><circle cx="11" cy="20" r="2.200"/></svg><span>Study desk</span></a>
+  <nav id="nav" aria-label="Sections"><a href="#study">Study</a><a href="#practice">Practice</a><a href="#test">Test</a></nav>
+  <div class="tools">
+    <a id="meBtn" class="tool" href="#me" aria-label="Your page: days in a row, level, revision"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.800c.6 3.700 5.600 5.700 5.600 11a5.600 5.600 0 0 1-11.200 0c0-2.200 1-3.600 2.200-4.800.3 1.500 1 2.300 1.900 2.700-.3-3.400.2-6.400 1.500-8.900Z"/></svg><span id="meN">0</span></a>
+    <button id="pill" class="pill" type="button" data-side="timer"><i></i><span class="t">25:00</span></button>
+    <button id="gameBtn" class="tool" type="button" data-t="room" aria-label="Games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.500H16A5 5 0 0 1 21 11.500L21.500 16A2.300 2.300 0 0 1 17.500 17.600L15.500 15H8.500L6.500 17.600A2.300 2.300 0 0 1 2.500 16L3 11.500A5 5 0 0 1 8 6.500Z"/><path d="M8.500 9V13M6.500 11H10.500"/><circle cx="14.800" cy="12" r=".7"/><circle cx="17.200" cy="9.800" r=".7"/></svg><span>Games</span></button>
+    <button id="teachBtn" class="tool" type="button" data-side="teacher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3.500 3.500 0 0 1 3.500 3.500v5a3.500 3.500 0 0 1-7 0v-5A3.500 3.500 0 0 1 12 3ZM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg><span>Teacher</span></button>
+    <button id="setBtn" class="tool" type="button" data-side="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button>
+  </div>
+</header>
+<main id="app" tabindex="-1"><p class="wrap">Opening your study desk.</p></main>
+<footer id="own"></footer>
+<aside id="side" aria-labelledby="sideT" hidden><div class="sidetop"><h2 id="sideT"></h2><button class="tool" type="button" data-side="" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div><div id="sideB"></div></aside>
+<div id="player" hidden></div>
+<dialog id="room" aria-label="Break room"><div id="roomBody"></div></dialog>
+<dialog id="planets" aria-label="Little Planets"></dialog>
+<dialog id="skyd" aria-label="The Unfinished Sky"></dialog>
+<dialog id="rest" aria-label="Rest"></dialog>
+<div id="qbar" hidden></div>
+<div id="qpark" hidden></div>
+<div id="hold" class="hold" role="status" hidden></div>
+<div id="party" class="party" role="status" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- what to learn -->
+<script src="content/curriculum.js"></script><script src="content/paths.js"></script><script src="content/codebook.js"></script><script src="content/toolbook.js"></script><script src="content/missions.js"></script>
+<script src="content/python-core.js"></script><script src="content/python-more.js"></script><script src="content/python-plus.js"></script><script src="content/python-hundred.js"></script>
+<script src="content/data-core.js"></script><script src="content/data-more.js"></script><script src="content/data-plus.js"></script><script src="content/data-hundred.js"></script>
+<script src="content/db.js"></script><script src="content/sql-core.js"></script><script src="content/sql-more.js"></script><script src="content/sql-plus.js"></script><script src="content/sql-hundred.js"></script>
+<script src="content/stats-core.js"></script><script src="content/stats-more.js"></script><script src="content/stats-plus.js"></script><script src="content/stats-hundred.js"></script>
+<script src="content/ml-core.js"></script><script src="content/ml-more.js"></script><script src="content/ml-plus.js"></script><script src="content/ml-hundred.js"></script>
+<script src="content/models-core.js"></script><script src="content/models-more.js"></script><script src="content/models-plus.js"></script><script src="content/models-hundred.js"></script>
+<script src="content/dl-core.js"></script><script src="content/dl-more.js"></script><script src="content/dl-plus.js"></script><script src="content/dl-hundred.js"></script>
+<script src="content/genai-core.js"></script><script src="content/genai-more.js"></script><script src="content/genai-plus.js"></script><script src="content/genai-hundred.js"></script>
+<script src="content/prod-core.js"></script><script src="content/prod-more.js"></script><script src="content/prod-plus.js"></script><script src="content/prod-hundred.js"></script>
+<script src="content/prompt-hundred.js"></script>
+<script src="content/vision-hundred.js"></script>
+<script src="content/maths-hundred.js"></script>
+<script src="content/r-hundred.js"></script>
+<script src="content/nlp-hundred.js"></script>
+<script src="content/bi-hundred.js"></script>
+<script src="content/cloud-hundred.js"></script>
+<script src="content/cs-hundred.js"></script>
+<script src="content/gov-hundred.js"></script>
+<script src="content/time-hundred.js"></script>
+<script src="content/bio-hundred.js"></script>
+<script src="content/sheets-hundred.js"></script>
+<script src="content/problems-python.js"></script><script src="content/problems-bug-more.js"></script><script src="content/explain-bug-more.js"></script><script src="content/problems-ml-more.js"></script><script src="content/explain-ml-more.js"></script><script src="content/problems-data-more.js"></script><script src="content/explain-data-more.js"></script><script src="content/problems-sql-more.js"></script><script src="content/explain-sql-more.js"></script><script src="content/problems-algo-more.js"></script><script src="content/explain-algo-more.js"></script><script src="content/problems-python-more.js"></script><script src="content/explain-python-more.js"></script><script src="content/problems-sql.js"></script><script src="content/problems-data.js"></script><script src="content/problems-ml.js"></script><script src="content/problems-bugs.js"></script><script src="content/problems-python-plus.js"></script><script src="content/problems-algo-plus.js"></script><script src="content/problems-sql-plus.js"></script><script src="content/problems-data-plus.js"></script><script src="content/problems-ml-plus.js"></script><script src="content/problems-bug-plus.js"></script>
+<script src="content/guide-prompt-hundred.js"></script><script src="content/guide-vision-hundred.js"></script><script src="content/guide-maths-hundred.js"></script><script src="content/guide-r-hundred.js"></script><script src="content/guide-nlp-hundred.js"></script><script src="content/guide-bi-hundred.js"></script><script src="content/guide-cloud-hundred.js"></script><script src="content/guide-cs-hundred.js"></script><script src="content/guide-gov-hundred.js"></script><script src="content/guide-time-hundred.js"></script><script src="content/guide-bio-hundred.js"></script><script src="content/guide-sheets-hundred.js"></script><script src="content/guide-sheets-hundred.js"></script><script src="content/guide-python.js"></script><script src="content/guide-python-plus.js"></script><script src="content/guide-python-hundred.js"></script><script src="content/guide-data.js"></script><script src="content/guide-data-plus.js"></script><script src="content/guide-data-hundred.js"></script><script src="content/guide-sql.js"></script><script src="content/guide-sql-plus.js"></script><script src="content/guide-sql-hundred.js"></script><script src="content/guide-stats.js"></script><script src="content/guide-stats-plus.js"></script><script src="content/guide-stats-hundred.js"></script><script src="content/guide-ml.js"></script><script src="content/guide-ml-plus.js"></script><script src="content/guide-ml-hundred.js"></script><script src="content/guide-models.js"></script><script src="content/guide-models-plus.js"></script><script src="content/guide-models-hundred.js"></script><script src="content/guide-dl.js"></script><script src="content/guide-dl-plus.js"></script><script src="content/guide-dl-hundred.js"></script><script src="content/guide-genai.js"></script><script src="content/guide-genai-plus.js"></script><script src="content/guide-genai-hundred.js"></script><script src="content/guide-prod.js"></script><script src="content/guide-prod-plus.js"></script><script src="content/guide-prod-hundred.js"></script>
+<script src="content/sources.js"></script>
+<!-- how it works -->
+<script src="content/problems-algo-new.js"></script><script src="content/problems-bug-new.js"></script><script src="content/problems-data-new.js"></script><script src="content/problems-ml-new.js"></script><script src="content/problems-python-new.js"></script><script src="content/problems-sql-new.js"></script><script src="content/questions.js"></script><script src="content/explain-python.js"></script><script src="content/explain-algo.js"></script><script src="content/explain-sql.js"></script><script src="content/explain-data.js"></script><script src="content/explain-ml.js"></script><script src="content/explain-bug.js"></script>
+<script src="content/walks-bi.js"></script><script src="content/walks-bio.js"></script><script src="content/walks-cloud.js"></script><script src="content/walks-cs.js"></script><script src="content/walks-data.js"></script><script src="content/walks-dl.js"></script><script src="content/walks-genai.js"></script><script src="content/walks-gov.js"></script><script src="content/walks-maths.js"></script><script src="content/walks-mlbase.js"></script><script src="content/walks-models.js"></script><script src="content/walks-nlp.js"></script><script src="content/walks-prod.js"></script><script src="content/walks-prompt.js"></script><script src="content/walks-python.js"></script><script src="content/walks-sheets.js"></script><script src="content/walks-r.js"></script><script src="content/walks-sql.js"></script><script src="content/walks-stats.js"></script><script src="content/walks-time.js"></script><script src="content/walks-vision.js"></script>
+<script src="js/owner.js"></script>
+<script src="js/host.js"></script>
+<script src="js/core.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/memory.js"></script>
+<script src="js/run.js"></script>
+<script src="js/talk.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/labs-more.js"></script>
+<script src="js/labs-sheet.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/rest.js"></script>
+<script src="js/games.js"></script>
+<script src="js/games-calm.js"></script>
+<script src="js/games-more.js"></script>
+<script src="js/rings.js"></script>
+<script src="js/tests.js"></script>
+<script src="js/offline.js"></script>
+<script src="js/teacher.js"></script>
+<script src="js/explain.js"></script><script src="js/endless.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/streak.js"></script>
+<script src="js/me.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/planets-art.js"></script>
+<script src="js/planets-ideas.js"></script>
+<script src="js/echo.js"></script>
+<script src="js/compass.js"></script>
+<script src="js/workshop.js"></script>
+<script src="js/hands.js"></script>
+<script src="js/bubble.js"></script>
+<script src="js/understand.js"></script>
+<script src="js/walk-py.js"></script><script src="js/slowly.js"></script>
+<script src="js/more-run.js"></script>
+<script src="js/look.js"></script>
+<script src="js/ownpages.js"></script>
+<script src="js/llm.js"></script>
+<script src="js/playground.js"></script>
+<script src="js/safe.js"></script>
+<script src="js/compare.js"></script>
+<script src="js/together.js"></script>
+<script src="js/app.js"></script>
+<script>if (!window.DESK) document.getElementById("app").innerHTML = "<div class='wrap'><h1>The desk did not start</h1><p>Some files are missing or damaged. Unpack the whole folder again and open index.html from it. Your progress is kept in the browser.</p></div>";</script>
+</body>
+</html>

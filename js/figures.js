@@ -1,0 +1,53 @@
+/* (c) 2026 Abhirami Kathirvel. Study desk. All rights reserved, see LICENSE. */
+/* Turns one line of text into a diagram. See docs/adding-lessons.md for the full list.
+   flow: a > b > c | a second row > or a caption          cycle: a > b > c        vs: Title: point; point | Title: point
+   tree: root | child: leaf; leaf   or   A > B > C ; A > D   stack: top | middle | bottom
+   grid: h1, h2 | r1c1, r1c2                        bars: label 40 | label 60
+   plot: x name; y name | line name: x,y x,y | ~dashed name: ... | dots name: ...
+   cells: a b *c* | caption                         hub: centre | a | b
+   venn: A | B | both                               nest: outer | inner | inner            */
+'use strict';
+const Fig = (() => {
+  const E = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/«(.+?)»/g, '<code>$1</code>');
+  const split = (s, by) => s.split(by).map(x => x.trim()).filter(Boolean);
+  const pair = s => { const i = s.indexOf(': '); return i < 0 || s.includes('{') ? [s, ''] : [s.slice(0, i), s.slice(i + 2)]; };
+  const arrow = '<i class="ar" aria-hidden="true"></i>';
+  const steps = s => split(s, ' > ').map((x, i) => { const [a, b] = pair(x); return `${i ? arrow : ''}<span class="bx">${b ? `<b>${E(a)}</b><small>${E(b)}</small>` : E(a)}</span>`; }).join('');
+  const nice = v => Math.abs(v) >= 1000 ? (v / 1000) + 'k' : String(+v.toFixed(2));
+
+  function plot(parts) {
+    const [xl, yl = ''] = parts[0].split('|')[0].split(/;\s*/), W = 560, H = 270, l = 42, r = 14, t = 16, b = 40;
+    const S = parts.join('|').split('|').slice(1).map(x => x.trim()).filter(Boolean).map(p => { const i = p.lastIndexOf(': '), dots = p.startsWith('dots '), dash = p[0] === '~'; return {name:p.slice(dots ? 5 : dash ? 1 : 0, i), dots, dash, pts:p.slice(i + 2).trim().split(/\s+/).map(q => q.split(',').map(Number))}; });
+    const all = S.flatMap(s => s.pts), xs = all.map(p => p[0]), ys = all.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), ym = Math.min(...ys), yM = Math.max(...ys), y0 = ym > yM * .6 ? ym - (yM - ym) * .4 : Math.min(0, ym), y1 = yM + (yM - y0) * .06;
+    const lg = /\(log\)/.test(xl) && x0 > 0 && x1 / x0 > 15 ? Math.log : v => v, X = v => +(l + (lg(v) - lg(x0)) / (lg(x1) - lg(x0)) * (W - l - r)).toFixed(1), Y = v => +(H - b - (v - y0) / (y1 - y0) * (H - t - b)).toFixed(1);
+    /* smooth line that never overshoots its points (monotone cubic) */
+    const line = p => { const n = p.length; if (n < 3) return 'M' + p.map(q => `${X(q[0])} ${Y(q[1])}`).join('L'); const d = p.slice(1).map((q, i) => (q[1] - p[i][1]) / (q[0] - p[i][0] || 1e-9)), m = p.map((_, i) => i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]));
+      return `M${X(p[0][0])} ${Y(p[0][1])}` + p.slice(1).map((q, i) => { const a = p[i], h = (q[0] - a[0]) / 3; return `C${X(a[0] + h)} ${Y(a[1] + m[i] * h)} ${X(q[0] - h)} ${Y(q[1] - m[i + 1] * h)} ${X(q[0])} ${Y(q[1])}`; }).join(''); };
+    let c = 0; for (const s of S) s.c = s.dash && S.length > 1 && (S.find(q => q.dash) === s || S.filter(q => q.dash).some(q => /low|upper|edge/.test(q.name))) ? 'var(--sub)' : `var(--c${c++ % 4 + 1})`;
+    const body = S.map(s => s.dots ? s.pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5.5" fill="${s.c}" stroke="var(--fbg)" stroke-width="2"/>`).join('') : `<path d="${line(s.pts)}" fill="none" stroke="${s.c}" stroke-width="${s.dash ? 2 : 2.8}" ${s.dash ? 'stroke-dasharray="6 6"' : ''} stroke-linecap="round"/>`).join('');
+    const key = S.length > 1 || S[0].dots ? `<div class="fkey">${S.map(s => `<span><i class="${s.dots ? 'dot' : s.dash ? 'dash' : ''}" style="--k:${s.c}"></i>${E(s.name)}</span>`).join('')}</div>` : '';
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart of ${esc(yl)} against ${esc(xl)}: ${esc(S.map(s => s.name).join(', '))}"><path d="M${l} ${t}V${H - b}H${W - r}" class="axis"/>${body}<text x="${W - r}" y="${H - 14}" text-anchor="end">${E(xl)} →</text><text x="${l + 8}" y="${t + 6}">↑ ${E(yl)}</text><text class="num" x="${l}" y="${H - 14}">${nice(x0)}</text>${y0 > 0 ? `<text class="num" x="${l - 6}" y="${H - b}" text-anchor="end">${+y0.toPrecision(2)}</text>` : ''}</svg>${key}`;
+  }
+  /* a tree written as ways: "A > B > C ; A > D" */
+  const ways = src => { const all = {}, root = [], node = n => all[n] ||= {n, k:[]}; for (const w of split(src, ' ; ')) { const q = split(w, ' > '); q.forEach((n, i) => { const x = node(n); if (!i) { if (!root.includes(x) && !Object.values(all).some(y => y.k.includes(x))) root.push(x); } else { const up = node(q[i - 1]); if (!up.k.includes(x) && up !== x) up.k.push(x); } }); } return root; };
+  const twig = x => { const [a, b] = pair(x.n); return `<li>${x.k.length || b ? `<b>${E(a)}</b>` : E(a)}${b ? ` ${E(b)}` : ''}${x.k.length ? `<ul>${x.k.map(twig).join('')}</ul>` : ''}</li>`; };
+  const treeW = src => ways(src).map(t => `<div class="f-tree"><span class="bx root">${E(t.n)}</span><div class="kids" style="--n:${t.k.length}">${t.k.map(x => { const [a, b] = pair(x.n), l = [...(b ? [`<li>${E(b)}</li>`] : []), ...x.k.map(twig)]; return `<div class="kid"><span class="bx">${E(a)}</span>${l.length ? `<ul>${l.join('')}</ul>` : ''}</div>`; }).join('')}</div></div>`).join('');
+  const boxes = p => { const go = x => { const q = split(x, ' > '), [a, b] = pair(q[0]); return `<div class="ns"><p><b>${E(a)}</b>${b ? ' ' + E(b) : ''}</p>${q.length > 1 ? go(q.slice(1).join(' > ')) : ''}</div>`; }, q = split(p[0], ' > '), out = q.slice(0, -1), inn = [q[q.length - 1], ...p.slice(1)]; return out.reduceRight((inner, x) => { const [a, b] = pair(x); return `<div class="ns"><p><b>${E(a)}</b>${b ? ' ' + E(b) : ''}</p>${inner}</div>`; }, inn.length > 1 ? `<div class="nsr">${inn.map(go).join('')}</div>` : go(inn[0])); };
+  /* a flow with several ends: "a > b > yes ; no" puts the ends under each other, "a > b ; a > c" gives two rows */
+  const flows = x => { const rows = []; for (const w of split(x, ' ; ')) { if (w.includes(' > ') || !rows.length) rows.push([w, []]); else rows[rows.length - 1][1].push(w); } return rows.map(([w, more]) => { if (!more.length) return `<div class="f-flow">${steps(w)}</div>`; const q = split(w, ' > '), last = q.pop(); return `<div class="f-flow">${steps(q.join(' > '))}${arrow}<div class="alts">${[last, ...more].map(steps).join('')}</div></div>`; }).join(''); };
+  const T = {
+    flow: p => p.map((x, i) => !i || x.includes(' > ') ? flows(x.replace(/^flow: /, '')) : `<p class="cap">${E(x)}</p>`).join(''),
+    cycle: p => `<div class="f-cycle"><div class="f-flow">${steps(p.join(' | '))}</div><div class="back"><span>and again</span></div></div>`,
+    vs: p => `<div class="f-vs">${p.map(x => { const [a, b] = x.includes(' ; ') && !(x.indexOf(': ') >= 0 && x.indexOf(': ') < x.indexOf(' ; ')) ? [x.slice(0, x.indexOf(' ; ')), x.slice(x.indexOf(' ; ') + 3)] : pair(x); return `<div><b>${E(a)}</b><ul>${split(b, ';').map(y => `<li>${E(y)}</li>`).join('')}</ul></div>`; }).join('')}</div>`,
+    tree: p => p.length === 1 && p[0].includes(' > ') ? treeW(p[0]) : `<div class="f-tree"><span class="bx root">${E(p[0])}</span><div class="kids" style="--n:${p.length - 1}">${p.slice(1).map(x => { const [a, b] = pair(x), y = split(b, ';'); return `<div class="kid"><span class="bx">${E(a)}</span>${y.length ? `<ul>${y.map(z => `<li>${E(z)}</li>`).join('')}</ul>` : ''}</div>`; }).join('')}</div></div>`,
+    stack: p => `<div class="f-stack">${p.map(x => { const [a, b] = pair(x); return /^…/.test(a) ? `<em>${E(a)}</em>` : `<span class="bx"><b>${E(a)}</b>${b ? `<small>${E(b)}</small>` : ''}</span>`; }).join('')}</div>`,
+    grid: p => { const semi = p.some(r => r.includes(' ; ')), cut = r => (semi ? r.split(/\s;\s/) : (r + ' ').split(/,\s/)).map(x => x.trim()), R = p.map(cut), n = Math.max(...R.map(r => r.length)); return `<div class="scroll"><table class="f-grid">${R.map((r, i) => `<tr>${Array.from({length:n}, (_, k) => i ? `<td>${E(r[k] || '')}</td>` : `<th scope="col">${E(r[k] || '')}</th>`).join('')}</tr>`).join('')}</table></div>`; },
+    bars: p => { const v = p.map(x => { const m = x.match(/^(.*\S)\s+([-+]?[\d.]+)$/); return [m[1], +m[2], m[2]]; }), top = Math.max(...v.map(x => Math.abs(x[1]))); return `<div class="f-bars">${v.map(([a, b, c], i) => `<span>${E(a)}</span><div><i style="width:${Math.max(.8, Math.abs(b) / top * 100)}%" class="${b < 0 ? 'neg' : i === v.length - 1 ? 'hot' : ''}"></i></div><b>${c}</b>`).join('')}</div>`; },
+    plot,
+    cells: p => { const f = p[0].split(/\s+/), cell = s => { const h = /^\*(.*)\*$/.exec(s); return h ? `<span class="cl hot">${E(h[1])}</span>` : `<span class="cl">${E(s)}</span>`; }; let caps = []; const rows = p.slice(1).map(r => { const c = r.split(/\s+/); if (c.length === f.length && c.length > 2 && c.join('').length < c.length * 7) return `<div class="under" style="--n:${f.length}">${c.map(x => `<small>${E(x)}</small>`).join('')}</div>`; caps.push(r); return ''; }).join(''); return `<div class="f-cells"><div class="cls${!rows && f.some(x => x.replace(/\*/g, '').length > (f.length > 8 ? 2 : 3)) ? ' wordy' : ''}" style="--n:${f.length}">${f.map(cell).join('')}</div>${rows}${caps.length ? `<p>${caps.map(E).join('<br>')}</p>` : ''}</div>`; },
+    hub: (p, q = p.length === 1 && p[0].includes(' > ') ? [p[0].slice(0, p[0].indexOf(' > ')), ...split(p[0].slice(p[0].indexOf(' > ') + 3), /,\s/)] : p) => `<div class="f-hub"><span class="bx root">${E(q[0])}</span><div>${q.slice(1).map(x => { const [a, b] = pair(x); return `<span class="bx">${E(a)}${b ? `<small>${E(b)}</small>` : ''}</span>`; }).join('')}</div></div>`,
+    venn: p => `<svg viewBox="66 0 328 190" class="f-venn" role="img" aria-label="Two overlapping circles: ${esc(p.join(', '))}"><circle cx="175" cy="95" r="90"/><circle cx="285" cy="95" r="90"/><clipPath id="vc"><circle cx="175" cy="95" r="90"/></clipPath><circle class="mid" cx="285" cy="95" r="90" clip-path="url(#vc)"/><text x="138" y="100" text-anchor="middle">${E(p[0])}</text><text x="322" y="100" text-anchor="middle">${E(p[1])}</text><foreignObject x="196" y="62" width="68" height="70"><div class="vm">${E(p[2] || '')}</div></foreignObject></svg>`,
+    nest: p => p.some(x => x.includes(' > ')) ? `<div class="f-nest">${boxes(p)}</div>` : `<div class="f-nest">${p.reduceRight((inner, x) => { const [a, b] = pair(x); return `<div class="ns"><p><b>${E(a)}</b>${b ? ' ' + E(b) : ''}</p>${inner}</div>`; }, '')}</div>`
+  };
+  return src => { const i = src.indexOf(':'), k = src.slice(0, i), f = T[k]; if (!f) return ''; return `<div class="fig fig-${k}">${f(src.slice(i + 1).split(' | ').map(x => x.trim()).filter((x, j) => x || j))}</div>`; };
+})();
