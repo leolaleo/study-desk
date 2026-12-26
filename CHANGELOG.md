@@ -1,0 +1,25 @@
+# Changelog
+
+## 1.0.0 (26 December 2026)
+
+The first finished version.
+
+* **Study:** 2,308 lessons in 21 subjects, line-by-line explanations with real values, revision plan, seven paths
+* **Practice:** 825 problems in Python, SQL, pandas, models and bug hunting, checked on the page
+* **Test:** 342 real-life cases, quick rounds, timed exams, flashcards, blind spots first
+* **Teacher:** answers from the lessons, speaks and listens without internet
+* **Prompt lab:** 22 tasks, checked by code
+* **Rest and reward:** rest screen, 32 break games, 16 calculated focus sounds, the planets
+* **Offline:** Python, R, SQL, voice, text recognition and a small language model are inside the project
+
+## On the way to 1.0
+
+1. Study, practice and test pages, a voice teacher, and a map of what is understood
+2. A new design, the focus timer, and the first break games. The teacher's face was removed
+3. Everything made to work without internet, with a teacher who knows the whole site
+4. A simple explanation under every solution
+5. A calendar with streaks, focus mode, revision, and the first reward game, *The Unfinished Sky*
+6. The prompt lab, the path finder, and *Little Planets*. The translation was removed
+7. Planets that follow ideas from the lessons, and many new lessons and subjects
+8. Facts, code and answers checked again, sources added, short lessons extended
+9. The search measured against five other methods, and improved

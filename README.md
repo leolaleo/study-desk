@@ -2,6 +2,11 @@
 
 # Study desk
 
+[![check](https://github.com/leolaleo/study-desk/actions/workflows/check.yml/badge.svg)](https://github.com/leolaleo/study-desk/actions/workflows/check.yml)
+[![works offline](https://github.com/leolaleo/study-desk/actions/workflows/offline.yml/badge.svg)](https://github.com/leolaleo/study-desk/actions/workflows/offline.yml)
+[![version 1.0](https://img.shields.io/badge/version-1.0-f3cf63)](https://github.com/leolaleo/study-desk/releases)
+[![live site](https://img.shields.io/badge/live_site-open-3987e5)](https://leolaleo.github.io/study-desk/)
+
 **What if one page could teach you data science, run your code, test you, notice what you are about to forget, and let you play k-means as a game?**
 
 I designed Study desk to prepare myself for real data work. It holds 2,308 lessons in 21 subjects, 825 coding and SQL problems, a teacher you can talk to, 32 small games for the breaks, and a reward game whose planets obey the ideas from the lessons. It needs no account, no server and no internet: Python, R, SQL, the voice and even a small language model run on your own computer.
@@ -9,6 +14,15 @@ I designed Study desk to prepare myself for real data work. It holds 2,308 lesso
 **[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Rest and reward](#rest-is-part-of-the-design) · [Does it work?](#does-it-work) · [How I designed it](#how-i-designed-it) · [Run it](#run-it)
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
+
+## Finished, and it works offline
+
+Version 1.0 is complete. You can use it right now, in two ways:
+
+* **Open it:** [leolaleo.github.io/study-desk](https://leolaleo.github.io/study-desk/)
+* **Keep it:** [download version 1.0](https://github.com/leolaleo/study-desk/archive/refs/tags/v1.0.0.zip) (about 250 MB), extract it, switch off your internet, and double-click `index.html`
+
+After every change, a test on GitHub opens the desk **with the network switched off**. It runs Python, R and SQL, asks the teacher a question, lets her speak, and gets an answer from the small language model. It also makes sure that the page sends nothing to the internet. See [`tools/check_offline.py`](tools/check_offline.py) and the [changelog](CHANGELOG.md).
 
 ## Where to look first
 
@@ -199,8 +213,9 @@ With 2,308 lessons, "looks fine" is not enough, so everything that can be tested
 | [`tools/check_code.py`](tools/check_code.py) | 2,230 pieces of Python: every example runs, every model solution passes its own tests |
 | [`tools/check-teacher.js`](tools/check-teacher.js) | whether she finds known lessons and admits when a topic is not there |
 | [`evaluation/`](evaluation/) | whether the search is better than a method from the textbook. It was not, until this check existed |
+| [`tools/check_offline.py`](tools/check_offline.py) | whether every engine works with the network switched off |
 
-The first three run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
+The first three and the last one run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
 
 **Tools:** plain JavaScript, HTML and CSS, Python for the evaluation, GitHub Actions for the checks. The code and the lesson drafts were written with an AI coding assistant (Claude), to my design and requirements.
 
@@ -208,7 +223,7 @@ The first three run on GitHub after each change. How the content was read and co
 
 **Online:** [leolaleo.github.io/study-desk](https://leolaleo.github.io/study-desk/)
 
-**On your computer:** *Code*, *Download ZIP*, extract it, and double-click `index.html`. The project is large (about 330 MB), because Python, R, the voices and a language model are inside. Chrome and Edge work best.
+**On your computer, without internet:** [download version 1.0](https://github.com/leolaleo/study-desk/archive/refs/tags/v1.0.0.zip), extract it, and double-click `index.html`. The project is large (about 330 MB), because Python, R, the voices and a language model are inside. Chrome and Edge work best.
 
 **The checks:**
 
@@ -217,6 +232,8 @@ node tools/check.js
 node tools/check-teacher.js
 pip install -r tools/requirements.txt    # Python 3.12, the versions that ship with the desk
 python tools/check_code.py
+pip install playwright && playwright install chromium
+python tools/check_offline.py            # opens the desk with the network switched off
 ```
 
 **The evaluation:**

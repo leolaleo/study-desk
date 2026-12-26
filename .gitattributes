@@ -13,3 +13,7 @@ lib/* linguist-vendored
 content/*.js linguist-documentation
 js/walk-py.js linguist-generated
 *.ipynb linguist-documentation=false
+# long lines make GitHub think that these files were generated. They were not
+js/*.js linguist-generated=false linguist-detectable
+css/*.css linguist-generated=false
+js/walk-py.js linguist-generated
