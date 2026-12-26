@@ -4,7 +4,8 @@
      case    the real-life cases of the test page. They were never part of the index.
      other   data/not-on-the-desk.txt: 60 questions that have nothing to do with the lessons. The right answer is to say so.
    The quick questions are split by lesson: one half (dev) was used to choose the settings of the search, the other half (test) only to report the result.
-   Writes data/documents.csv.gz (what the index sees), data/questions.csv.gz and results/ranks.csv.gz (rank of the right lesson for each system). */
+   Writes data/documents.csv.gz (what the index sees), data/questions.csv.gz and results/ranks.csv.gz (rank of the right lesson for each system),
+   and results/desk_scores.csv.gz (the best lessons with their scores). */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 Object.assign(global, {window:global, localStorage:{getItem:() => null, setItem() {}}, document:{querySelector:() => null, querySelectorAll:() => []}, location:{protocol:'file:', hash:''}, LAB_IN:{}, LOCAL:true, teacher:() => 'Grace'});
@@ -33,3 +34,7 @@ for (const s in SYSTEMS) for (const t of [0, 1]) {
   console.log('done:', s, t ? 'with typing mistakes' : 'as written');
 }
 save('results/ranks.csv.gz', out);
+/* the 50 best lessons with their scores, for evaluation/search_by_meaning.py */
+Object.assign(M, {near, named, pick}); const best = [['typos', 'id', 'lesson', 'score']];
+for (const t of [0, 1]) for (const q of Q) if (q.set !== 'other') for (const x of M.find(t ? q.bad : q.q).top.slice(0, 50)) best.push([t, q.id, x.l.id, x.s.toFixed(2)]);
+save('results/desk_scores.csv.gz', best);

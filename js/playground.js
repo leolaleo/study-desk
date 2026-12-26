@@ -16,15 +16,23 @@ const Coach = {
 };
 const PL = {eng:null, list:[], ctl:null, log:[], temp:.3};
 const missionBy = id => MISSIONS.find(m => m.id === id), codeOf = t => { const m = t.match(/```(?:\w+)?\n([\s\S]*?)(```|$)/); return (m ? m[1] : t).trim(); };
-/* checks one answer. Gives back [[ok, what was checked], ...] */
+/* Checks one answer. Gives back [[ok, what was checked, 'form' or 'fact'], ...]. An empty answer never passes.
+   form: length, lines, shape, does the code run.   fact: is it right, complete, and nothing invented */
 async function judge(m, text) {
-  const r = m.tests.map(([n, f]) => { let ok = false; try { ok = !!f(text); } catch {} return [ok, n]; });
-  if (m.kind === 'py') { const x = await Py.run(codeOf(text)); r.push([!x.err && !x.load, x.load ? 'Python did not start' : x.err ? 'the code runs. Python says: ' + tidyErr(x.err).split('\n').pop() : 'the code runs'], [(x.out || '').replace(/[,\s]/g, ' ').split(' ').includes(m.want), `it prints ${m.want}${x.out ? ` (it printed: ${x.out.slice(0, 60)})` : ''}`]); }
-  if (m.kind === 'fn') { const x = await Py.run(codeOf(text), {tests:m.check}); r.push([!x.err && !x.load, x.err ? 'the code runs. Python says: ' + tidyErr(x.err).split('\n').pop() : 'the code runs'], ...x.res.map(y => [y.ok, y.n])); }
-  if (m.kind === 'sql') { try { const a = last(await runSQL(codeOf(text))), b = last(await runSQL(m.sol)); r.push([true, 'the query runs'], [!!a && sqlSame(a, b, true), `the number is right (${b.values[0][0]})`]); } catch (e) { r.push([false, 'the query runs. The database says: ' + e.message]); } }
+  text = String(text ?? ''); if (!text.trim()) return [[false, 'there is an answer', 'form']];
+  const r = m.tests.map(([n, f, kind = 'form']) => { let ok = false; try { ok = !!f(text); } catch {} return [ok, n, kind]; }), code = codeOf(text), says = x => 'the code runs. Python says: ' + tidyErr(x.err).split('\n').pop();
+  if (m.kind === 'py') {
+    const x = await Py.run(code), numbers = (x.out || '').match(/-?\d[\d,]*(\.\d+)?/g) || [];
+    r.push([!x.err && !x.load, x.load ? 'Python did not start' : x.err ? says(x) : 'the code runs', 'form'], [numbers.at(-1)?.replace(/,/g, '') === m.want, `it prints ${m.want}${x.out ? ` (it printed: ${x.out.slice(0, 60)})` : ''}`, 'fact'], [/\b(for|while|sum|range)\b/.test(code), 'it calculates the number', 'fact']);
+  }
+  if (m.kind === 'fn') { const x = await Py.run(code, {tests:m.check}); r.push([!x.err && !x.load, x.err ? says(x) : 'the code runs', 'form'], ...x.res.map(y => [y.ok, y.n, 'fact'])); }
+  if (m.kind === 'sql') {
+    try { const a = last(await runSQL(code)), b = last(await runSQL(m.sol)); r.push([true, 'the query runs', 'form'], [!!a && sqlSame(a, b, true), `the number is right (${b.values[0][0]})`, 'fact'], [/\bfrom\s+["'`[]?orders\b/i.test(code), 'it reads the table orders', 'fact']); }
+    catch (e) { r.push([false, 'the query runs. The database says: ' + e.message, 'form']); }
+  }
   return r;
 }
-const checksHTML = r => `<ul class="checks">${r.map(([ok, n]) => `<li class="${ok ? 'y' : 'n'}">${esc(n)}</li>`).join('')}</ul>`;
+const checksHTML = r => [['form', 'Form'], ['fact', 'Facts']].map(([k, n]) => { const x = r.filter(y => (y[2] || 'form') === k); return x.length ? `<p class="small sub chkind">${n}</p><ul class="checks">${x.map(([ok, t]) => `<li class="${ok ? 'y' : 'n'}">${esc(t)}</li>`).join('')}</ul>` : ''; }).join('');
 async function engines() { PL.list = await LLM.list(); if (!PL.list.some(x => x[0] === PL.eng)) PL.eng = PL.list.some(x => x[0] === S.set.pleng) ? S.set.pleng : PL.list[0]?.[0] || null; return PL.list; }
 function engineBox() {
   const cur = PL.list.find(x => x[0] === PL.eng);

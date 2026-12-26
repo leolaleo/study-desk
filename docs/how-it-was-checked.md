@@ -2,7 +2,7 @@
 
 State: 25 December 2026
 
-The reading and the corrections were done by the AI assistant that also drafted the lessons, with the tools below. No human expert has read all of it. That is why everything that can be decided by running it is run.
+The content was read again and corrected with the tools below. No human expert has read all of it. That is why everything that can be decided by running it is run.
 
 | What | How | Result |
 |---|---|---|

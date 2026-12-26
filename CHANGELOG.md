@@ -1,5 +1,13 @@
 # Changelog
 
+## After 1.0
+
+* **The evaluator of the prompt lab was wrong, and is repaired.** It accepted empty answers and nonsense for some tasks. Now form and facts are checked apart, and it has a test with 222 answers
+* **The prompt experiment was done again** with the complete answers. The numbers in version 1.0 (20.5 and 28.6 percent) were too good
+* **Search:** the same results, but written in small named steps with tests for each. The confidence intervals now draw whole lessons
+* **New experiment:** search by meaning, alone and together with the search by words
+* **New page:** label the answers of the model yourself, to test the evaluator against a person
+
 ## 1.0.0 (26 December 2026)
 
 The first finished version.

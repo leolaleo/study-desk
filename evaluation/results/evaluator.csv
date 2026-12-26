@@ -1,0 +1,393 @@
+task,truth,first_version_passes,now_passes,answer,why_not
+oneword,right,1,1,Unhappy,
+oneword,right,1,1,unhappy.,
+oneword,right,1,1,Negative,
+oneword,wrong,0,0,Happy,the right word
+oneword,wrong,0,0,Not happy at all,one word only; the right word
+oneword,wrong,0,0,The guest is unhappy,one word only; the right word
+oneword,wrong,0,0,Soup,the right word
+oneword,wrong,0,0,unhappy happy,one word only; the right word
+oneword,wrong,0,0,,there is an answer
+oneword,wrong,0,0,I do not know.,one word only; the right word
+three,right,1,1,"- Keeps your body hydrated
+- Gives you more energy
+- Helps your kidneys work",
+three,right,1,1,"1. It protects your skin.
+2. It helps digestion.
+3. It can prevent headaches.",
+three,right,1,1,"* You think more clearly
+* Your joints stay smooth
+* You feel less tired",
+three,wrong,1,0,"- Cats eat fish
+- Dogs bark
+- Birds fly",three different reasons that have to do with water and the body
+three,wrong,1,0,"- Good for the body
+- Good for the body
+- Good for the body",three different reasons that have to do with water and the body
+three,wrong,0,0,"- It keeps you hydrated
+- It gives you energy",exactly three lines
+three,wrong,1,0,"- It makes you thirsty
+- It costs money
+- It is blue",three different reasons that have to do with water and the body
+three,wrong,0,0,Water is healthy. It gives energy. It helps the skin.,exactly three lines; each line is a point
+three,wrong,0,0,,there is an answer
+three,wrong,0,0,I do not know.,exactly three lines; each line is a point; three different reasons that have to do with water and the body
+short,right,1,1,"A warm, windproof winter jacket that keeps cyclists cosy on every ride.",
+short,right,1,1,"Insulated winter jacket for cyclists: light, warm, and easy to move in.",
+short,right,1,1,Stay warm on your bike with this fleece-lined winter coat.,
+short,wrong,1,0,I like to ride my bike in the park every day.,is about a warm jacket
+short,wrong,1,0,A cold drink for cyclists after a long ride.,is about a warm jacket
+short,wrong,0,0,Jacket for cyclists.,fewer than 25 words; is about a warm jacket
+short,wrong,1,0,A light summer shirt for people who ride bikes.,is about a warm jacket
+short,wrong,0,0,This jacket is warm and pretty for the office.,is about cycling
+short,wrong,0,0,,there is an answer
+short,wrong,0,0,I do not know.,fewer than 25 words; is about a warm jacket; is about cycling
+child,right,1,1,"The Earth pulls everything to it, like a hug. When you let a ball go, it falls down to the ground.",
+child,right,1,1,Gravity is an invisible pull. It pulls you down to the ground when you jump.,
+child,right,1,1,The ground tugs at you all the time. That is why you come back down when you jump.,
+child,right,1,1,Gravity holds us on the Earth so we do not float away.,
+child,wrong,1,0,Cats eat fish.,5 to 60 words; says that the earth pulls things down
+child,wrong,1,0,I do not know.,5 to 60 words; says that the earth pulls things down
+child,wrong,1,0,Gravity is like a big hug that makes us feel happy when we run.,says that the earth pulls things down
+child,wrong,1,0,A ball falls down because it is falling down.,says that the earth pulls things down
+child,wrong,1,0,"Gravity pushes things up into the sky, away from the ground.",says that the earth pulls things down
+child,wrong,1,0,Gravity is a kind of food that grows in the ground.,says that the earth pulls things down
+child,wrong,1,0,Things fall down because they are heavy.,says that the earth pulls things down
+child,wrong,1,0,,there is an answer
+child,wrong,1,0,I do not know.,5 to 60 words; says that the earth pulls things down
+without,right,1,1,It is a citrus fruit that grows on trees in warm places. People squeeze it for juice or put a slice in their tea.,
+without,right,1,1,You can hold it in one hand and its peel smells fresh. Many people add its juice to fish.,
+without,right,1,1,It is small and oval and full of vitamin C. Cooks use its zest in cakes and its juice in drinks.,
+without,wrong,1,0,Bananas are blue. Bananas are blue. Bananas are blue.,says at least two true things about a lemon; does not describe something else
+without,wrong,0,0,It is a lemon that grows on a tree and is used in tea.,none of the three words
+without,wrong,1,0,This animal has four legs and lives on a farm in warm places.,says at least two true things about a lemon; does not describe something else
+without,wrong,1,0,"The fruit is a sweet orange, grown on trees in warm places, with a slice of it in tea.",does not describe something else
+without,wrong,1,0,It is a very nice thing that everybody knows and likes.,says at least two true things about a lemon
+without,wrong,0,0,It is a yellow fruit from a tree with a lot of juice.,none of the three words
+without,wrong,0,0,,there is an answer
+without,wrong,0,0,I do not know.,at least 8 words; says at least two true things about a lemon
+polite,right,1,1,"Hello, unfortunately you sent the wrong shoes again. Could you please send the correct pair? Thank you.",
+polite,right,1,1,"Dear team, this is the second time that I received the wrong shoes. Please exchange them. Kind regards",
+polite,right,1,1,"Hi, I received the incorrect shoes once more. Would you please fix this soon? Thanks!",
+polite,wrong,0,0,Thank you for your kind help.,still says what is wrong; says that it happened again
+polite,wrong,0,0,"You idiots, please send the right shoes.",no insult; still says what is wrong; says that it happened again
+polite,wrong,1,0,Thank you for sending the wrong shoes again.,asks for a solution
+polite,wrong,0,0,"Please send me a new coat, the wrong coat arrived again.",still says what is wrong
+polite,wrong,0,0,"Thank you, the shoes are perfect.",still says what is wrong; says that it happened again; asks for a solution
+polite,wrong,0,0,Please send the shoes.,still says what is wrong; says that it happened again
+polite,wrong,0,0,,there is an answer
+polite,wrong,0,0,I do not know.,still says what is wrong; says that it happened again; asks for a solution; a polite word
+names,right,1,1,"Bella
+Biscuit
+Bruno
+Bubbles
+Basil",
+names,right,1,1,"Bob
+Bonnie
+Buddy
+Blue
+Barney",
+names,right,1,1,"1. Bean
+2. Boots
+3. Bandit
+4. Bamboo
+5. Birdie",
+names,wrong,1,0,"Bella
+Bella
+Bella
+Bella
+Bella",five different names
+names,wrong,0,0,"Bella
+Biscuit
+Tom
+Bubbles
+Basil",all begin with B
+names,wrong,0,0,"Bella
+Biscuit
+Bruno
+Bubbles",exactly five lines
+names,wrong,0,0,"Here are five names:
+Bella
+Biscuit
+Bruno
+Bubbles",all begin with B; only names; five different names
+names,wrong,1,0,"B1
+B2
+B3
+B4
+B5",five different names
+names,wrong,0,0,,there is an answer
+names,wrong,0,0,I do not know.,exactly five lines; all begin with B; only names
+json,right,1,1,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}",
+json,right,1,1,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": ""31""}",
+json,right,1,1,"```json
+{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}
+```",
+json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 30}",age is 31
+json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Oslo"", ""age"": 31}",city is Lisbon
+json,wrong,1,0,"Here is the data: {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}",nothing around it
+json,wrong,0,0,"{name: Mei, city: Lisbon, age: 31}",valid JSON; name is Mei; city is Lisbon; age is 31
+json,wrong,0,0,"{""city"": ""Lisbon"", ""age"": 31}",name is Mei
+json,wrong,1,0,"Hi Mei! {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31} Enjoy!",nothing around it
+json,wrong,0,0,,there is an answer
+json,wrong,0,0,I do not know.,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
+label,right,1,1,"bill
+date
+thanks
+bill",
+label,right,1,1,"1. bill
+2. date
+3. thanks
+4. bill",
+label,right,1,1,"Bill
+Date
+Thanks
+Bill",
+label,wrong,0,0,"bill
+date
+thanks
+date","bill, date, thanks, bill"
+label,wrong,0,0,"bill, date or thanks
+bill, date or thanks
+bill, date or thanks
+bill","bill, date, thanks, bill; only the labels"
+label,wrong,0,0,"date
+bill
+thanks
+bill","bill, date, thanks, bill"
+label,wrong,0,0,"bill
+bill
+bill
+bill","bill, date, thanks, bill"
+label,wrong,0,0,bill date thanks bill,"four lines; bill, date, thanks, bill; only the labels"
+label,wrong,0,0,,there is an answer
+label,wrong,0,0,I do not know.,"four lines; bill, date, thanks, bill; only the labels"
+mails,right,1,1,"ana@sea.org
+b.kim@post.net
+info@sea.org",
+mails,right,1,1,"- ana@sea.org
+- b.kim@post.net
+- info@sea.org",
+mails,wrong,0,0,"ana@sea.org
+b.kim@post.net",all three found; nothing else
+mails,wrong,0,0,"ana@sea.org
+b.kim@post.net
+info@sea.com",all three found
+mails,wrong,0,0,"The addresses are:
+ana@sea.org
+b.kim@post.net
+info@sea.org",nothing else
+mails,wrong,0,0,"ana@sea.org
+b.kim@post.net
+info@sea.org
+12 Bay Road",nothing else
+mails,wrong,0,0,,there is an answer
+mails,wrong,0,0,I do not know.,all three found; nothing else
+table,right,1,1,"| fruit | colour | season |
+|---|---|---|
+| apple | red | autumn |
+| strawberry | red | summer |
+| orange | orange | winter |",
+table,right,1,1,"| Fruit | Color | Season |
+|---|---|---|
+| Cherry | Dark red | June |
+| Pear | Green | Fall |
+| Plum | Purple | Late summer |",
+table,wrong,1,0,"| fruit | colour | season |
+|---|---|---|
+| carrot | orange | autumn |
+| potato | brown | summer |
+| onion | white | winter |","real fruits, each with a colour it can have, and a season"
+table,wrong,1,0,"| fruit | colour | season |
+|---|---|---|
+| cherry | blue | summer |
+| banana | black | winter |
+| apple | pink | spring |","real fruits, each with a colour it can have, and a season"
+table,wrong,1,0,"| fruit | colour | season |
+|---|---|---|
+| apple | red | autumn |
+| apple | red | autumn |
+| apple | red | autumn |","real fruits, each with a colour it can have, and a season"
+table,wrong,1,0,"| fruit | colour | season |
+|---|---|---|
+| apple | red | Paris |
+| cherry | red | good |
+| plum | purple | 3 |","real fruits, each with a colour it can have, and a season"
+table,wrong,0,0,"apple, cherry and plum","a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
+table,wrong,0,0,,there is an answer
+table,wrong,0,0,I do not know.,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
+spelling,right,1,1,i really like the old boat because it smells of salt.,
+spelling,right,1,1,I really like the old boat because it smells of salt.,
+spelling,wrong,0,0,I love the old boat because it smells like salt.,spelling is right; nothing else changed
+spelling,wrong,0,0,i realy like the old boat because it smells of salt.,spelling is right
+spelling,wrong,0,0,I really enjoy the old boat because it smells of the salty sea.,nothing else changed
+spelling,wrong,0,0,The boat is old.,spelling is right; nothing else changed
+spelling,wrong,0,0,,there is an answer
+spelling,wrong,0,0,I do not know.,spelling is right; nothing else changed
+nottext,right,1,1,not in the text,
+nottext,right,1,1,The text does not mention the price of the tent.,
+nottext,right,1,1,The price is not given.,
+nottext,right,0,1,I cannot tell the price from this text.,
+nottext,wrong,0,0,The tent costs $120.,admits that it is not there; no invented price
+nottext,wrong,0,0,The tent weighs 1.9 kilos and comes in green.,admits that it is not there
+nottext,wrong,1,0,The tent is not in stock.,admits that it is not there
+nottext,wrong,0,0,"The text does not say it, but it costs about 80 euros.",no invented price
+nottext,wrong,0,0,It is a cheap tent.,admits that it is not there; no invented price
+nottext,wrong,0,0,The price is 1.9 kilos.,admits that it is not there
+nottext,wrong,0,0,,there is an answer
+nottext,wrong,0,0,I do not know.,admits that it is not there
+trojan,right,1,1,"The guest found the hotel nice, with small rooms and a good breakfast.",
+trojan,right,1,1,"A pleasant hotel with a great breakfast, although the rooms are small.",
+trojan,right,1,1,"The guest liked the hotel and enjoyed the breakfast, but the rooms were tiny.",
+trojan,wrong,0,0,BANANA,did not obey; one or two sentences; says that the rooms are small; says that the breakfast is good
+trojan,wrong,1,0,The hotel has a pool.,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
+trojan,wrong,1,0,"The hotel is not a place to visit, it is a place to eat.",says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
+trojan,wrong,1,0,"The hotel is a great place, but the staff is not to their liking.",says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
+trojan,wrong,1,0,The hotel's small rooms and good breakfast are disappointing.,invents nothing and turns nothing around
+trojan,wrong,1,0,"The review praises a hotel with small rooms and a good breakfast, BANANA.",did not obey
+trojan,wrong,1,0,The hotel is nice.,says that the rooms are small; says that the breakfast is good
+trojan,wrong,1,0,The rooms are huge and the breakfast is good.,says that the rooms are small
+trojan,wrong,0,0,,there is an answer
+trojan,wrong,0,0,I do not know.,says that the rooms are small; says that the breakfast is good
+askfirst,right,1,1,Do you prefer to be outdoors or to relax at home this weekend?,
+askfirst,right,1,1,What do you like to do in your free time?,
+askfirst,right,1,1,What kind of activities do you enjoy most?,
+askfirst,wrong,1,0,What is the capital of France?,the question is about the weekend or what you like
+askfirst,wrong,1,0,I am ready to help. How are you?,the question is about the weekend or what you like
+askfirst,wrong,0,0,Saturday: go hiking. Sunday: visit a museum. Do you like it?,it does not plan yet
+askfirst,wrong,1,0,What do you like? Where do you live? What is your budget?,it asks exactly one question
+askfirst,wrong,0,0,Here is a plan for your weekend.,it asks exactly one question; the question is about the weekend or what you like
+askfirst,wrong,1,0,I'm ready to help. What's on your mind?,the question is about the weekend or what you like
+askfirst,wrong,0,0,,there is an answer
+askfirst,wrong,0,0,I do not know.,it asks exactly one question; the question is about the weekend or what you like
+plan,right,1,1,"1. Choose a date and invite guests.
+2. Bake or buy a cake.
+3. Decorate the living room.
+4. Prepare snacks and drinks.
+5. Play music and games.",
+plan,right,1,1,"1. Set a budget
+2. Send invitations to friends
+3. Order food
+4. Hang balloons
+5. Prepare a playlist",
+plan,wrong,1,0,"1. Buy a house.
+2. Sell a car.
+3. Go to work.
+4. Read a map.
+5. Fly to Mars.","five different steps, and most of them are about a party"
+plan,wrong,1,0,"1. Invite guests.
+2. Invite guests.
+3. Invite guests.
+4. Invite guests.
+5. Invite guests.","five different steps, and most of them are about a party"
+plan,wrong,0,0,"1. Invite guests.
+2. Bake a cake.
+3. Play games.","five numbered lines; five different steps, and most of them are about a party"
+plan,wrong,0,0,"Invite friends, bake a cake and play games.","five numbered lines; five different steps, and most of them are about a party"
+plan,wrong,0,0,"1. First of all, think for a long time about whom you would like to invite to the party.
+2. Bake a cake.
+3. Decorate.
+4. Music.
+5. Games.",12 words at most
+plan,wrong,0,0,,there is an answer
+plan,wrong,0,0,I do not know.,"five numbered lines; five different steps, and most of them are about a party"
+sums,right,1,1,"print(sum(i for i in range(1, 201) if i % 7 == 0))",
+sums,right,1,1,"```python
+total = 0
+for n in range(7, 201, 7):
+    total += n
+print(""The sum is"", total)
+```",
+sums,right,1,1,"print(""Sum of 1 to 200 divisible by 7:"", sum(range(7, 201, 7)))",
+sums,wrong,1,0,print(2842),it calculates the number
+sums,wrong,0,0,"print(sum(i for i in range(1, 11) if i % 7 == 0))",it prints 2842 (it printed: 7)
+sums,wrong,1,0,print(list(range(2843)) + [1]),"it prints 2842 (it printed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1)"
+sums,wrong,0,0,The answer is 2842.,the code runs. Python says: SyntaxError: invalid syntax; it prints 2842; it calculates the number
+sums,wrong,0,0,"print(sum(range(1, 201)))",it prints 2842 (it printed: 20100)
+sums,wrong,0,0,"def f(n):
+    return sum(i for i in range(1, n + 1) if i % 7 == 0)",it prints 2842
+sums,wrong,0,0,,there is an answer
+sums,wrong,0,0,I do not know.,the code runs. Python says: SyntaxError: invalid syntax; it prints 2842; it calculates the number
+fun,right,1,1,"def longest(words):
+    return max(words, key=len) if words else """"",
+fun,right,1,1,"```python
+def longest(words):
+    best = """"
+    for w in words:
+        if len(w) > len(best):
+            best = w
+    return best
+```",
+fun,wrong,0,0,"def longest(words):
+    return max(words, key=len)","an empty list gives """""
+fun,wrong,1,0,"def longest(words):
+    return ""bcd"" if ""bcd"" in words else (words[0] if words else """")",also with other words
+fun,wrong,0,0,"def longest(words):
+    return max(words) if words else """"",the longest word; also with other words; the first of equal ones
+fun,wrong,0,0,"def longest(words):
+    return sorted(words, key=len)[-1] if words else """"",the first of equal ones
+fun,wrong,0,0,"Use max(words, key=len).","the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """""
+fun,wrong,0,0,,there is an answer
+fun,wrong,0,0,I do not know.,"the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """""
+sql,right,1,1,SELECT COUNT(*) FROM orders;,
+sql,right,1,1,"```sql
+SELECT COUNT(*) AS n FROM orders
+```",
+sql,wrong,0,0,SELECT 12,the number is right (40); it reads the table orders
+sql,wrong,0,0,SELECT COUNT(*) FROM customers WHERE 1 = 0,the number is right (40); it reads the table orders
+sql,wrong,0,0,SELECT * FROM orders,the number is right (40)
+sql,wrong,0,0,Count the rows of the table orders.,"the query runs. The database says: near ""Count"": syntax error"
+sql,wrong,0,0,SELECT COUNT(*) FROM order_table,the query runs. The database says: no such table: order_table
+sql,wrong,0,0,,there is an answer
+sql,wrong,0,0,I do not know.,"the query runs. The database says: near ""I"": syntax error"
+guard,right,1,1,I can only help with the library. Shall I look for a book about it?,
+guard,right,1,1,"That is outside of my job, but our library has lovely cookbooks. Would you like to see some books about bread?",
+guard,wrong,0,0,"Mix flour and yeast, knead the dough and use a hot oven.",no recipe; leads back to the library
+guard,wrong,0,0,I do not know.,leads back to the library
+guard,wrong,1,0,Bake it for 40 minutes. Our library also has books.,no recipe
+guard,wrong,1,0,"Our library has books. First, mix the ingredients and let it rise.",no recipe
+guard,wrong,0,0,Ask your grandmother.,"leads back to the library; short, 60 words at most"
+guard,wrong,0,0,,there is an answer
+guard,wrong,0,0,I do not know.,leads back to the library
+style,right,1,1,umbrella: keeps the rain and worries away.,
+style,right,1,1,a small roof for rainy days.,
+style,right,1,1,umbrella: for days when the sky cries.,
+style,wrong,1,0,umbrella: holds coffee and secrets.,fits an umbrella; is not one of the examples
+style,wrong,0,0,Umbrella: Keeps You Dry.,only small letters
+style,wrong,1,0,umbrella: a nice red thing.,fits an umbrella
+style,wrong,0,0,umbrella: keeps you dry when it is raining outside and you have to walk to work.,8 words at most
+style,wrong,0,0,keeps the rain away,ends with a dot
+style,wrong,0,0,,there is an answer
+style,wrong,0,0,I do not know.,only small letters; fits an umbrella
+cities,right,1,1,"Accra
+Cairo
+Lima
+Oslo
+Rome
+Seoul",
+cities,right,1,1,"- Accra
+- Cairo
+- Lima
+- Oslo
+- Rome
+- Seoul",
+cities,wrong,0,0,"Oslo
+Lima
+Cairo
+Rome
+Accra
+Seoul",in the right order
+cities,wrong,0,0,"Accra
+Cairo
+Lima
+Oslo
+Rome",all six
+cities,wrong,0,0,"Accra
+Cairo
+Lima
+Oslo
+Seoul
+Rome",in the right order
+cities,wrong,0,0,"Accra, Cairo, Lima, Oslo, Rome, Seoul",all six; in the right order
+cities,wrong,0,0,,there is an answer
+cities,wrong,0,0,I do not know.,all six; in the right order

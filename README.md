@@ -4,39 +4,171 @@
 
 [![check](https://github.com/leolaleo/study-desk/actions/workflows/check.yml/badge.svg)](https://github.com/leolaleo/study-desk/actions/workflows/check.yml)
 [![works offline](https://github.com/leolaleo/study-desk/actions/workflows/offline.yml/badge.svg)](https://github.com/leolaleo/study-desk/actions/workflows/offline.yml)
-[![version 1.0](https://img.shields.io/badge/version-1.0-f3cf63)](https://github.com/leolaleo/study-desk/releases)
+[![version](https://img.shields.io/github/v/release/leolaleo/study-desk?color=f3cf63&label=version)](https://github.com/leolaleo/study-desk/releases)
 [![live site](https://img.shields.io/badge/live_site-open-3987e5)](https://leolaleo.github.io/study-desk/)
 
-**What if one page could teach you data science, run your code, test you, notice what you are about to forget, and let you play k-means as a game?**
+A learning app for data and AI that runs completely in the browser, also **without internet**. I designed it to prepare myself for real data work: 2,308 lessons, 825 coding and SQL problems, a teacher you can ask, and a game where you walk through k-means.
 
-I designed Study desk to prepare myself for real data work. It holds 2,308 lessons in 21 subjects, 825 coding and SQL problems, a teacher you can talk to, 32 small games for the breaks, and a reward game whose planets obey the ideas from the lessons. It needs no account, no server and no internet: Python, R, SQL, the voice and even a small language model run on your own computer.
-
-**[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Rest and reward](#rest-is-part-of-the-design) · [Does it work?](#does-it-work) · [How I designed it](#how-i-designed-it) · [Run it](#run-it)
+**[Try it live](https://leolaleo.github.io/study-desk/)** · [Results](#results) · [Architecture](#architecture) · [How I designed it](#how-i-designed-it) · [Run it](#run-it) · [Everything it does](#everything-it-does)
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
 
 <sub>The progress in the pictures is example data.</sub>
 
-## Finished, and it works offline
+## What is behind it
 
-Version 1.0 is complete. You can use it right now, in two ways:
+| | |
+|---|---|
+| **A search engine, measured** | BM25 with spelling repair and a measure of confidence. Compared with five other methods on 3,257 questions. The first version lost, the present one wins on 2,915 of them and is level on the rest |
+| **An evaluator, evaluated** | Code decides whether a language model solved a task. The first evaluator accepted 49 of 162 answers that were wrong on purpose. Now form and facts are checked apart |
+| **Language model, Python, R, SQL and voice in the browser** | No server and no installation. After each change a test on GitHub switches the network off and tries all of them |
+| **Statistics that admit doubt** | Held-out questions, paired bootstrap by lesson, ablation, error analysis in SQL, and a list of what the numbers do not show |
 
-* **Open it:** [leolaleo.github.io/study-desk](https://leolaleo.github.io/study-desk/)
-* **Keep it:** [download version 1.0](https://github.com/leolaleo/study-desk/archive/refs/tags/v1.0.0.zip) (about 250 MB), extract it, switch off your internet, and double-click `index.html`
+Everything is in one notebook: **[evaluation/evaluation.ipynb](evaluation/evaluation.ipynb)**
 
-After every change, a test on GitHub opens the desk **with the network switched off**. It runs Python, R and SQL, asks the teacher a question, lets her speak, and gets an answer from the small language model. It also makes sure that the page sends nothing to the internet. See [`tools/check_offline.py`](tools/check_offline.py) and the [changelog](CHANGELOG.md).
+## Results
 
-## Where to look first
+### 1. Does the teacher find the right lesson?
 
-| If you care about | Open | What you will find |
+She has no language model. She searches 2,308 lessons and must find the one that answers the question, even with typing mistakes, and notice when there is none.
+
+![Share of questions where the right lesson is among the first five, for six methods](evaluation/figures/search.png)
+
+| Right lesson among the first five | 2,915 held-out questions | with typing mistakes | 342 real-life cases |
+|---|---:|---:|---:|
+| BM25, the textbook method | 49.6% | 31.6% | 41.8% |
+| Character n-grams | 49.1% | 42.5% | 45.6% |
+| Study desk, first version | 45.6% | 42.3% | 31.3% |
+| **Study desk, now** | **51.6%** | **48.1%** | **42.4%** |
+| *Experiment: words and meaning together* | *53.4%* | *49.0%* | *46.8%* |
+
+* **The first version was worse than the textbook.** Its bonuses for names helped short questions such as "what is a left join", and hurt longer ones. The new settings were chosen on one half of the lessons and tested once on the other.
+* **On real-life cases it does not win.** It is level with BM25. The right lesson is in *first* place in only 19 percent of them, because the story and the lesson often use different words.
+* **Search by meaning is the next step.** Word vectors alone are much worse, but together with the words they find more. They are not built in yet: 16 MB for a few more hits in a hundred.
+* **Repairing typing mistakes is the most useful part.** Without it, two mistakes in a question cut the mean reciprocal rank from 0.40 to 0.24. With it, it stays at 0.37.
+
+### 2. Can the evaluator be trusted?
+
+In the prompt lab you write a prompt, a model answers, and code checks the answer. A review from outside gave the first evaluator "Cats eat fish." as an explanation of gravity. It passed. So the evaluator got a test of its own: 222 answers, some right, some wrong on purpose.
+
+| | first version | now |
+|---|---:|---:|
+| Wrong answers that pass | 49 of 162 | 0 of 162 |
+| Right answers that fail | 1 of 60 | 0 of 60 |
+| Real answers of the small model that pass | 92 of 420 | 48 of 420 |
+
+The zeros only say that the known holes are closed. Some of the 48 are still wrong: a winter jacket "perfect for a hot day" passes. How often that happens has to be decided by a person, and [this page](https://leolaleo.github.io/study-desk/evaluation/label/) is made for it.
+
+### 3. Does a better prompt help a very small model?
+
+21 tasks, two wordings, ten answers each, from a model with 135 million weights.
+
+![Share of answers that are right in form and facts, for the plain task and the worked prompt](evaluation/figures/prompts.png)
+
+The worked prompts are right in **16%** of the answers and the plain tasks in **7%**. The difference of 9.5 points is not certain: the 95% interval runs from -1 to +23. With the first evaluator the same answers gave +14 points and an interval above zero. **A weak evaluator would have turned a "perhaps" into a "yes".**
+
+## Architecture
+
+![Lessons are plain text. core.js reads them and feeds the search index, the pages and the reward game. The pages use Python, R, SQLite and a small language model, all on this computer](docs/media/architecture.webp)
+
+The problem behind the architecture: a page opened from a folder may not load data files. The browser blocks it. Ordinary scripts are allowed. So everything is a script, from the lessons to the Python interpreter and the weights of the language model. That is why a double click is enough.
+
+A few pieces worth reading:
+
+| File | The idea |
+|---|---|
+| [`js/memory.js`](js/memory.js) | Search with BM25, repair of typing mistakes, and a measure of how much of a question the best lesson really covers |
+| [`tools/walk.py`](tools/walk.py) | A program that explains programs. It reads the syntax tree, runs the code once, and writes one sentence for each line with the real value |
+| [`js/run.js`](js/run.js) | Python in a background worker, from files on disk, without a server. An endless loop is stopped after 60 seconds |
+| [`js/streak.js`](js/streak.js) | Honest study time: the clock stops in another tab, after four quiet minutes, and asks a question if only the mouse has moved |
+| [`js/planets.js`](js/planets.js) | Gravity on round worlds, on a canvas, without a game engine |
+
+## How I designed it
+
+Every part began with my own requirement: the lessons, the games, the music, the rest screen, the reward. I used each version myself, decided what was wrong with it, and sent it back until it was what I had in mind. The reward game took three rounds.
+
+![Three versions of the reward game. First: joining stars. Second: a small person on a planet with a garden. Final: planets that obey gradient descent and k-means](docs/media/game-story.webp)
+
+| Part | What I did not accept | What I decided |
 |---|---|---|
-| **Machine learning and search** | [evaluation/evaluation.ipynb](evaluation/evaluation.ipynb) | A search engine tested on 3,257 questions against BM25, TF-IDF, character n-grams and LSA. The first version lost. The notebook shows why, and what changed |
-| **Evaluating language models** | [content/missions.js](content/missions.js), [evaluation/run_prompts.py](evaluation/run_prompts.py) | 22 tasks where code decides whether an answer is right: valid JSON, exact format, working function, prompt injection |
-| **Data analysis and SQL** | [evaluation.ipynb, section 5](evaluation/evaluation.ipynb), [js/streak.js](js/streak.js) | An error analysis in SQL, and the definition of a metric that is hard to cheat: what counts as a minute of study? |
-| **Product thinking** | [How I designed it](#how-i-designed-it) | What I required, what I sent back, and what has to pass before a change counts |
-| **Front end** | [the live page](https://leolaleo.github.io/study-desk/), [js/planets-ideas.js](js/planets-ideas.js) | Plain JavaScript without a framework, 32 break games, and a physics game drawn on a canvas |
+| **Focus sounds** | The first three sounded the same | 16 clearly different sounds, which can be mixed |
+| **Teacher's voice** | It read like a machine, without any energy | A livelier voice, with a choice of accent and speed |
+| **Teacher's face** | A human face that was disturbing to look at | No face. She is only a voice |
+| **Code explanations** | "Brought in from a library" explains nothing | Say what the library is *for*, so that a complete beginner understands |
+| **Study time** | A clock that keeps running while I am in another tab | Only real study counts, and the streak depends on it |
+| **Breaks** | Having to remember the break myself | The page goes dark on its own |
+| **Prompt lessons** | Only reading about prompts | Write one and see a real answer |
+| **Translation** | Only a part of the page changed its language | Removed. One complete language is better than many half-finished ones |
+| **Internet and accounts** | Any part that stops without a connection | Everything runs offline |
 
-## Machine learning you can walk on
+### What has to pass before a change counts
+
+| Check | What it catches |
+|---|---|
+| [`tools/check.js`](tools/check.js) | the format of all lessons, problems and questions, and all 313 SQL queries, which are really run |
+| [`tools/check_code.py`](tools/check_code.py) | 2,230 pieces of Python: every example runs, every model solution passes its own tests |
+| [`tools/test-search.js`](tools/test-search.js) | each step of the search alone: words, spelling, score, names, confidence, passages |
+| [`tools/check-teacher.js`](tools/check-teacher.js) | whether she finds known lessons and admits when a topic is not there |
+| [`evaluation/check_evaluator.py`](evaluation/check_evaluator.py) | whether the evaluator accepts wrong answers or rejects right ones |
+| [`tools/check_offline.py`](tools/check_offline.py) | whether every engine works with the network switched off |
+
+All of them run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
+
+## Run it
+
+**Online:** [leolaleo.github.io/study-desk](https://leolaleo.github.io/study-desk/)
+
+**Without internet:** [download it](https://github.com/leolaleo/study-desk/archive/refs/heads/main.zip) (about 250 MB), extract it, switch off your internet, and double-click `index.html`. Chrome and Edge work best.
+
+<details>
+<summary><strong>Run the checks and the evaluation</strong></summary>
+
+```sh
+node tools/check.js
+node tools/check-teacher.js
+node --test tools/test-search.js
+pip install -r tools/requirements.txt    # Python 3.12, the versions that ship with the desk
+python tools/check_code.py
+pip install playwright && playwright install chromium
+python tools/check_offline.py            # opens the desk with the network switched off
+python evaluation/check_evaluator.py
+
+pip install -r evaluation/requirements.txt
+node evaluation/export-search.js         # asks the search all questions, about 5 minutes
+jupyter notebook evaluation/evaluation.ipynb
+```
+
+</details>
+
+<details>
+<summary><strong>Repository layout</strong></summary>
+
+```
+index.html        the page
+css/, js/         the program: plain JavaScript, no framework, no build step
+content/          lessons, problems and questions as plain text
+evaluation/       notebook, data and results
+tools/            checks and small build programs
+docs/             how it was checked, how to add lessons, pictures
+python/ rlang/ lib/ voice/ read/ llm/     engines made by others, see NOTICE.md
+```
+
+`python tools/one-file.py` packs everything into one HTML file.
+
+</details>
+
+## Limits
+
+* No outside expert has reviewed the lessons. Expect mistakes among 2,308 of them. Each lesson has a place to note one.
+* So far one person has studied with it. Whether others learn better with it has not been measured.
+* The evaluator has not been compared with the judgement of a person yet.
+* The search counts words. A question that means the same in completely different words is often missed.
+* The built-in language model is tiny. It is good for seeing what a prompt changes, not for answers.
+* The content is from December 2026.
+
+## Everything it does
+
+### Machine learning you can walk on
 
 After seven days of study in a row, a small planet opens. You are a tiny person on it. On some planets the law of nature is an idea from a lesson. Nobody explains it and nobody asks a question. You walk, push and carry, and afterwards the idea has a name.
 
@@ -49,25 +181,10 @@ There are six more: sorting by comparing two neighbours, a bell curve made of fa
 
 The game is a reward and not a trap. It closes after three trips or 30 minutes, and its garden only grows while you study.
 
-## Rest is part of the design
+<details>
+<summary><strong>Study, practice, prompt lab, test and teacher</strong></summary>
 
-Learning needs breaks, so I planned them as carefully as the lessons.
-
-![The rhythm of a study day: four rounds of 25 minutes with short breaks, then a long one. Seven days in a row open the planets](docs/media/rhythm.webp)
-
-**The page tells you to rest.** When a round ends, the screen goes dark by itself and becomes a night sky, rain on a window, a moon over the sea or a slow breathing circle. When the break is over, the sun rises.
-
-![The rest screen: stars, rain, the sea, breathing, and a sunrise at the end](docs/media/rest.gif)
-
-**32 small games for the break.** Some calm you down, some make you think, some train attention.
-
-![Eight of the break games: koi pond, garden, mandala, fireworks, sand garden, pendulums, falling sand and wind chimes](docs/media/games.gif)
-
-**16 sounds to focus with.** Not one is a recording. Rain is thousands of tiny random clicks, a bird is a tone that bends, and the piano is a sum of sine waves. Up to three can play together, for example rain and piano.
-
-![Spectrograms of the 16 focus sounds](docs/media/sounds.webp)
-
-## What it does
+<br />
 
 **Study.** Each lesson goes from an everyday picture to the main idea, the steps, the words, code that runs, and a quick check. Under each program there is a button that explains it line by line, *with the value that each line really produced*. Tap any name, for example `DummyClassifier`, and a bubble says what it is for.
 
@@ -85,31 +202,39 @@ Learning needs breaks, so I planned them as carefully as the lessons.
 
 **Teacher.** You can type or talk, and interrupt her. She answers from the lessons, without a language model, and says so when something is not on the desk. If you have [Ollama](https://ollama.com), she can go further.
 
+</details>
+
 <details>
-<summary><strong>More: paths, revision, labs, spreadsheet, phone</strong></summary>
+<summary><strong>Rest: the rhythm of a day, 32 break games, 16 calculated sounds</strong></summary>
 
 <br />
 
-| | |
-|---|---|
-| **Find your way.** Seven playful choices lead to one of seven paths, such as data analyst, data scientist or AI engineer. Each stop ends with ten questions. | ![A path as a map](docs/media/path.webp) |
-| **Revision.** A lesson comes back after 1, 3, 7, 16, 35, 90 and 180 days. While it fades, its title loses letters. | ![The calendar of the year](docs/media/calendar.webp) |
-| **Labs.** Twelve small working models: train a neural network, slide a filter over a picture, run 300 A/B tests without any real effect. | ![Training a small neural network](docs/media/lab.webp) |
-| **A working spreadsheet** with more than 60 functions, from `SUM` to `XLOOKUP`, and tasks that are checked twice with other numbers. | ![The spreadsheet](docs/media/sheet.webp) |
-| **On a phone** it can be installed from the web address and then works offline too. | <img src="docs/media/phone-lesson.webp" width="240" alt="A lesson on a phone" /> |
+Learning needs breaks, so I planned them as carefully as the lessons.
+
+![The rhythm of a study day: four rounds of 25 minutes with short breaks, then a long one. Seven days in a row open the planets](docs/media/rhythm.webp)
+
+**The page tells you to rest.** When a round ends, the screen goes dark by itself and becomes a night sky, rain on a window, a moon over the sea or a slow breathing circle. When the break is over, the sun rises.
+
+![The rest screen: stars, rain, the sea, breathing, and a sunrise at the end](docs/media/rest.gif)
+
+**32 small games for the break.** Some calm you down, some make you think, some train attention.
+
+![Eight of the break games: koi pond, garden, mandala, fireworks, sand garden, pendulums, falling sand and wind chimes](docs/media/games.gif)
+
+**16 sounds to focus with.** Not one is a recording. Rain is thousands of tiny random clicks, a bird is a tone that bends, and the piano is a sum of sine waves. Up to three can play together, for example rain and piano.
+
+![Spectrograms of the 16 focus sounds](docs/media/sounds.webp)
 
 </details>
 
-### The subjects
+<details>
+<summary><strong>The 21 subjects</strong></summary>
+
+<br />
 
 I chose the subjects for the work of a data analyst, data scientist and AI engineer, and approved each one. Every subject climbs from a first step to expert topics.
 
 ![Lessons per subject, in four levels: Start, Build, Advanced, Expert](docs/media/subjects.webp)
-
-<details>
-<summary><strong>Where each subject starts and where it ends</strong></summary>
-
-<br />
 
 | Subject | Lessons | From | To |
 |---|---|---|---|
@@ -137,139 +262,20 @@ I chose the subjects for the work of a data analyst, data scientist and AI engin
 
 </details>
 
-## Does it work?
-
-Two parts of the desk make decisions, so both were measured. Everything can be run again from [`evaluation/`](evaluation/).
-
-### 1. Does the teacher find the right lesson?
-
-The teacher has no language model. She searches 2,308 lessons and must find the one that answers the question, even with typing mistakes, and notice when there is none.
-
-![Share of questions where the right lesson is among the first five, for six methods](evaluation/figures/search.png)
-
-| Right lesson among the first five | 2,915 held-out questions | with typing mistakes | 342 real-life cases |
-|---|---:|---:|---:|
-| BM25, the textbook method | 49.6% | 31.6% | 41.8% |
-| Character n-grams | 49.1% | 42.5% | **45.6%** |
-| Study desk, first version | 45.6% | 42.3% | 31.3% |
-| **Study desk, now** | **51.6%** | **48.1%** | 42.4% |
-
-* **The first version was worse than the textbook.** Its hand-made bonuses helped short questions such as "what is a left join", and hurt every longer one. Nobody had noticed, because the questions it was tried with were short. The new settings were chosen on one half of the questions and tested once on the other.
-* **On the real-life cases it does not win.** It is level with BM25, and character n-grams are slightly ahead. Both differences could be chance.
-* **Repairing typing mistakes is the most useful part.** Without it, two mistakes in a question cut the mean reciprocal rank from 0.40 to 0.24. With it, it stays at 0.37.
-* **She mostly knows what she does not know.** Of 60 questions about cooking, travel and sport she turned away 58. "How do I tie a bow tie?" led her to SQL ties.
-
-Some of the questions only make sense inside their lesson ("Which number for the colour?"), so no method gets near 100 percent.
-
-### 2. Does a better prompt help a very small model?
-
-The built-in model has 135 million weights. It got 21 tasks from the prompt lab in two wordings, ten times each, and code checked the 420 answers.
-
-![Share of answers that pass all checks, for the plain task and the worked prompt](evaluation/figures/prompts.png)
-
-The worked prompts passed **28.6%** of the time and the plain tasks **20.5%**. The gain of 8 points is not certain: with only 21 tasks, the 95% interval runs from -4 to +21. The single tasks say more. For clean JSON the worked prompt went from 1 to 10 out of 10, and for ignoring an order hidden in a text from 4 to 9. For a simple SQL query it went from 7 down to 1. Ten tasks stayed at zero in both wordings, because a better prompt cannot give a model what it never learned.
-
-## How it works
-
-![Lessons are plain text. core.js reads them and feeds the search index, the pages and the reward game. The pages use Python, R, SQLite and a small language model, all on this computer](docs/media/architecture.webp)
-
-The problem behind the architecture: a page opened from a folder may not load data files. The browser blocks it. Ordinary scripts are allowed. So everything is a script, from the lessons to the Python interpreter and the weights of the language model. That is why a double click is enough.
-
-A few pieces worth reading:
-
-| File | The idea |
-|---|---|
-| [`js/memory.js`](js/memory.js) | Search with BM25, repair of typing mistakes, and a measure of how much of a question the best lesson really covers |
-| [`tools/walk.py`](tools/walk.py) | A program that explains programs. It reads the syntax tree, runs the code once, and writes one sentence for each line with the real value |
-| [`js/run.js`](js/run.js) | Python in a background worker, from files on disk, without a server. An endless loop is stopped after 60 seconds |
-| [`js/streak.js`](js/streak.js) | Honest study time: the clock stops in another tab, after four quiet minutes, and asks a question if only the mouse has moved |
-| [`js/planets.js`](js/planets.js) | Gravity on round worlds, on a canvas, without a game engine |
-
-## How I designed it
-
-Every part began with my own requirement: the lessons, the games, the music, the rest screen, the reward. I used each version myself, decided what was wrong with it, and sent it back until it was what I had in mind. The reward game took three rounds.
-
-![Three versions of the reward game. First: joining stars. Second: a small person on a planet with a garden. Final: planets that obey gradient descent and k-means](docs/media/game-story.webp)
-
-The first version is still there as one of the break games, so you can compare them yourself.
-
-| Part | What I did not accept | What I decided |
-|---|---|---|
-| **Focus sounds** | The first three sounded the same | 16 clearly different sounds, which can be mixed |
-| **Teacher's voice** | It read like a machine, without any energy | A livelier voice, with a choice of accent and speed |
-| **Teacher's face** | A human face that was disturbing to look at | No face. She is only a voice |
-| **Code explanations** | "Brought in from a library" explains nothing | Say what the library is *for*, so that a complete beginner understands |
-| **Study time** | A clock that keeps running while I am in another tab | Only real study counts, and the streak depends on it |
-| **Breaks** | Having to remember the break myself | The page goes dark on its own |
-| **Prompt lessons** | Only reading about prompts | Write one and see a real answer |
-| **Translation** | Only a part of the page changed its language | Removed. One complete language is better than many half-finished ones |
-| **Internet and accounts** | Any part that stops without a connection | Everything runs offline |
-
-### What has to pass before a change counts
-
-With 2,308 lessons, "looks fine" is not enough, so everything that can be tested is tested:
-
-| Check | What it catches |
-|---|---|
-| [`tools/check.js`](tools/check.js) | the format of all lessons, problems and questions, and all 313 SQL queries, which are really run |
-| [`tools/check_code.py`](tools/check_code.py) | 2,230 pieces of Python: every example runs, every model solution passes its own tests |
-| [`tools/check-teacher.js`](tools/check-teacher.js) | whether she finds known lessons and admits when a topic is not there |
-| [`evaluation/`](evaluation/) | whether the search is better than a method from the textbook. It was not, until this check existed |
-| [`tools/check_offline.py`](tools/check_offline.py) | whether every engine works with the network switched off |
-
-The first three and the last one run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
-
-**Tools:** plain JavaScript, HTML and CSS, Python for the evaluation, GitHub Actions for the checks. The code and the lesson drafts were written with an AI coding assistant (Claude), to my design and requirements.
-
-## Run it
-
-**Online:** [leolaleo.github.io/study-desk](https://leolaleo.github.io/study-desk/)
-
-**On your computer, without internet:** [download version 1.0](https://github.com/leolaleo/study-desk/archive/refs/tags/v1.0.0.zip), extract it, and double-click `index.html`. The project is large (about 330 MB), because Python, R, the voices and a language model are inside. Chrome and Edge work best.
-
-**The checks:**
-
-```sh
-node tools/check.js
-node tools/check-teacher.js
-pip install -r tools/requirements.txt    # Python 3.12, the versions that ship with the desk
-python tools/check_code.py
-pip install playwright && playwright install chromium
-python tools/check_offline.py            # opens the desk with the network switched off
-```
-
-**The evaluation:**
-
-```sh
-pip install -r evaluation/requirements.txt
-node evaluation/export-search.js                 # asks the search all questions, about 3 minutes
-jupyter notebook evaluation/evaluation.ipynb
-```
-
 <details>
-<summary><strong>Repository layout</strong></summary>
+<summary><strong>Paths, revision, labs, spreadsheet, phone</strong></summary>
 
-```
-index.html        the page
-css/, js/         the program: plain JavaScript, no framework, no build step
-content/          lessons, problems and questions as plain text
-evaluation/       notebook, data and results
-tools/            checks and small build programs
-docs/             how it was checked, how to add lessons, pictures
-python/ rlang/ lib/ voice/ read/ llm/     engines made by others, see NOTICE.md
-```
+<br />
 
-`python tools/one-file.py` packs everything into one HTML file.
+| | |
+|---|---|
+| **Find your way.** Seven playful choices lead to one of seven paths, such as data analyst, data scientist or AI engineer. Each stop ends with ten questions. | ![A path as a map](docs/media/path.webp) |
+| **Revision.** A lesson comes back after 1, 3, 7, 16, 35, 90 and 180 days. While it fades, its title loses letters. | ![The calendar of the year](docs/media/calendar.webp) |
+| **Labs.** Twelve small working models: train a neural network, slide a filter over a picture, run 300 A/B tests without any real effect. | ![Training a small neural network](docs/media/lab.webp) |
+| **A working spreadsheet** with more than 60 functions, from `SUM` to `XLOOKUP`, and tasks that are checked twice with other numbers. | ![The spreadsheet](docs/media/sheet.webp) |
+| **On a phone** it can be installed from the web address and then works offline too. | <img src="docs/media/phone-lesson.webp" width="240" alt="A lesson on a phone" /> |
 
 </details>
-
-## Limits
-
-* No outside expert has reviewed the lessons. Expect mistakes among 2,308 of them. Each lesson has a place to note one.
-* So far one person has studied with it. Whether others learn better with it has not been measured.
-* The built-in language model is tiny. It is good for seeing what a prompt changes, not for answers.
-* The search counts words. A question that means the same in completely different words is often missed.
-* The content is from December 2026.
 
 ## Licence
 

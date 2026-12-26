@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Label the answers</title>
+<style>
+@font-face{font-family:F;src:url(../../fonts/figtree.woff2);font-weight:300 900}
+*{box-sizing:border-box}body{margin:0;background:#0b0b0c;color:#f3f0e8;font:18px/1.5 F,system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:15px;color:#b9b4a8;margin:22px 0 6px;font-weight:600}p{margin:0 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;padding:14px 16px;background:#1a1a1d;border-radius:8px}
+#a{border-left:4px solid #f3cf63;min-height:90px}.b{display:flex;gap:10px;margin:22px 0 14px;flex-wrap:wrap}button{font:600 18px F,system-ui;padding:12px 20px;min-height:48px;border-radius:8px;border:1px solid #55524a;background:none;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #f3cf63;outline-offset:2px}.b button{flex:1;min-width:130px}.b button[aria-pressed=true]{background:#f3cf63;color:#17140a;border-color:#f3cf63}progress{width:100%;height:10px;accent-color:#f3cf63}.s{color:#b9b4a8;font-size:16px}.row{display:flex;gap:10px;flex-wrap:wrap}details{margin:0 0 14px}a{color:#f3cf63}
+</style>
+</head>
+<body><main>
+<h1>Is this answer right?</h1>
+<details id="how"><summary>How to decide</summary>
+<p><b>Right:</b> it does everything the task asks, the facts are right, and nothing is invented. Small language mistakes do not matter.</p>
+<p><b>Wrong:</b> it misses a part of the task, breaks the form that the task asks for, says something false, or invents something.</p>
+<p><b>Not sure:</b> two careful people could disagree.</p>
+<p>Decide alone, without asking an AI, and do not look at the checks first. Your browser remembers your place.</p></details>
+<progress id="p" max="1" value="0"></progress><p class="s" id="n"></p>
+<h2>Task</h2><pre id="t"></pre><div id="mw"><h2>Material</h2><pre id="m"></pre></div>
+<h2>Answer of the model</h2><pre id="a"></pre>
+<div class="b"><button data-l="right">Right (1)</button><button data-l="wrong">Wrong (2)</button><button data-l="unsure">Not sure (3)</button></div>
+<div class="row"><button id="back">Back</button><button id="next">Next without a label</button><button id="save">Download the labels</button></div>
+<p class="s" id="msg" aria-live="polite" style="margin-top:16px"></p>
+</main>
+<script src="../../content/missions.js"></script><script src="sample.js"></script>
+<script>
+const $ = id => document.getElementById(id), KEY = 'desk.labels', by = Object.fromEntries(MISSIONS.map(m => [m.id, m]));
+let L = {}, i = 0; try { L = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+const free = SAMPLE.findIndex(x => !L[x.id]); i = free < 0 ? SAMPLE.length - 1 : free; $('how').open = !Object.keys(L).length;
+function draw() {
+  const x = SAMPLE[i], m = by[x.m], done = SAMPLE.filter(y => L[y.id]).length;
+  $('t').textContent = m.task; $('mw').hidden = !m.stuff; $('m').textContent = m.stuff || ''; $('a').textContent = x.a || '(an empty answer)';
+  $('p').value = done / SAMPLE.length; $('n').textContent = `Answer ${i + 1} of ${SAMPLE.length}. Labelled: ${done}.`;
+  document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', L[x.id] === b.dataset.l)); $('back').disabled = !i;
+  if (done === SAMPLE.length) $('msg').textContent = 'All answers have a label. Download the file and put it into evaluation/results/human_labels.csv.';
+}
+const go = d => { i = Math.max(0, Math.min(SAMPLE.length - 1, i + d)); draw(); };
+function label(l) { L[SAMPLE[i].id] = l; try { localStorage.setItem(KEY, JSON.stringify(L)); } catch { $('msg').textContent = 'This browser does not keep your labels. Download them before you close the page.'; } go(1); }
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => label(b.dataset.l)); $('back').onclick = () => go(-1); $('next').onclick = () => go(1);
+addEventListener('keydown', e => { const l = {1:'right', 2:'wrong', 3:'unsure'}[e.key]; if (l && !e.repeat) label(l); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+$('save').onclick = () => { const rows = SAMPLE.filter(x => L[x.id]).map(x => [...x.id.split('|'), L[x.id]].join(',')); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['mission,wording,run,label\n' + rows.join('\n') + '\n'], {type:'text/csv'})); a.download = 'human_labels.csv'; a.click(); $('msg').textContent = `${rows.length} labels saved in human_labels.csv.`; };
+draw();
+</script></body></html>
