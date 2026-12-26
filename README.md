@@ -1,10 +1,12 @@
+<img src="docs/media/hero.webp" alt="Study desk. A place to learn data and AI that I designed for myself: study, practise, test, rest, and play inside the ideas." />
+
 # Study desk
 
 **What if one page could teach you data science, run your code, test you, notice what you are about to forget, and let you play k-means as a game?**
 
-Study desk is a learning app for data and AI that runs entirely in the browser. 2,308 lessons in 21 subjects, 825 coding and SQL problems, a teacher you can talk to, and a small game whose planets obey the ideas from your lessons. No account, no server, no internet: Python, R, SQL, the voice and even a small language model run on your own computer.
+I designed Study desk to prepare myself for real data work. It holds 2,308 lessons in 21 subjects, 825 coding and SQL problems, a teacher you can talk to, 32 small games for the breaks, and a reward game whose planets obey the ideas from the lessons. It needs no account, no server and no internet: Python, R, SQL, the voice and even a small language model run on your own computer.
 
-**[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Does it work? The measurements](#does-it-work) · [Design decisions](#design-decisions) · [Run it](#run-it)
+**[Try it live](https://leolaleo.github.io/study-desk/)** · [What it does](#what-it-does) · [Rest and reward](#rest-is-part-of-the-design) · [Does it work?](#does-it-work) · [How I designed it](#how-i-designed-it) · [Run it](#run-it)
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
 
@@ -15,7 +17,7 @@ Study desk is a learning app for data and AI that runs entirely in the browser. 
 | **Machine learning and search** | [evaluation/evaluation.ipynb](evaluation/evaluation.ipynb) | A search engine tested on 3,257 questions against BM25, TF-IDF, character n-grams and LSA. The first version lost. The notebook shows why, and what changed |
 | **Evaluating language models** | [content/missions.js](content/missions.js), [evaluation/run_prompts.py](evaluation/run_prompts.py) | 22 tasks where code decides whether an answer is right: valid JSON, exact format, working function, prompt injection |
 | **Data analysis and SQL** | [evaluation.ipynb, section 5](evaluation/evaluation.ipynb), [js/streak.js](js/streak.js) | An error analysis in SQL, and the definition of a metric that is hard to cheat: what counts as a minute of study? |
-| **Product thinking** | [Design decisions](#design-decisions) | Which problems shaped the desk, what was removed again, and what has to pass before a change counts |
+| **Product thinking** | [How I designed it](#how-i-designed-it) | What I required, what I sent back, and what has to pass before a change counts |
 | **Front end** | [the live page](https://leolaleo.github.io/study-desk/), [js/planets-ideas.js](js/planets-ideas.js) | Plain JavaScript without a framework, 32 break games, and a physics game drawn on a canvas |
 
 ## Machine learning you can walk on
@@ -30,6 +32,24 @@ After seven days of study in a row, a small planet opens. You are a tiny person 
 There are six more: sorting by comparing two neighbours, a bell curve made of falling pebbles, a planet with a memory of three seconds, binary numbers as lanterns, recursion as a door into the same planet, and a decision tree that sends everybody to bed.
 
 The game is a reward and not a trap. It closes after three trips or 30 minutes, and its garden only grows while you study.
+
+## Rest is part of the design
+
+Learning needs breaks, so I planned them as carefully as the lessons.
+
+![The rhythm of a study day: four rounds of 25 minutes with short breaks, then a long one. Seven days in a row open the planets](docs/media/rhythm.webp)
+
+**The page tells you to rest.** When a round ends, the screen goes dark by itself and becomes a night sky, rain on a window, a moon over the sea or a slow breathing circle. When the break is over, the sun rises.
+
+![The rest screen: stars, rain, the sea, breathing, and a sunrise at the end](docs/media/rest.gif)
+
+**32 small games for the break.** Some calm you down, some make you think, some train attention.
+
+![Eight of the break games: koi pond, garden, mandala, fireworks, sand garden, pendulums, falling sand and wind chimes](docs/media/games.gif)
+
+**16 sounds to focus with.** Not one is a recording. Rain is thousands of tiny random clicks, a bird is a tone that bends, and the piano is a sum of sine waves. Up to three can play together, for example rain and piano.
+
+![Spectrograms of the 16 focus sounds](docs/media/sounds.webp)
 
 ## What it does
 
@@ -50,7 +70,7 @@ The game is a reward and not a trap. It closes after three trips or 30 minutes, 
 **Teacher.** You can type or talk, and interrupt her. She answers from the lessons, without a language model, and says so when something is not on the desk. If you have [Ollama](https://ollama.com), she can go further.
 
 <details>
-<summary><strong>More: paths, revision, labs, games, phone</strong></summary>
+<summary><strong>More: paths, revision, labs, spreadsheet, phone</strong></summary>
 
 <br />
 
@@ -60,13 +80,18 @@ The game is a reward and not a trap. It closes after three trips or 30 minutes, 
 | **Revision.** A lesson comes back after 1, 3, 7, 16, 35, 90 and 180 days. While it fades, its title loses letters. | ![The calendar of the year](docs/media/calendar.webp) |
 | **Labs.** Twelve small working models: train a neural network, slide a filter over a picture, run 300 A/B tests without any real effect. | ![Training a small neural network](docs/media/lab.webp) |
 | **A working spreadsheet** with more than 60 functions, from `SUM` to `XLOOKUP`, and tasks that are checked twice with other numbers. | ![The spreadsheet](docs/media/sheet.webp) |
-| **Breaks.** After 25 minutes the page asks you to rest. 32 small games, 16 focus sounds, all sounds calculated and none recorded. | ![The games](docs/media/games.webp) |
 | **On a phone** it can be installed from the web address and then works offline too. | <img src="docs/media/phone-lesson.webp" width="240" alt="A lesson on a phone" /> |
 
 </details>
 
+### The subjects
+
+I chose the subjects for the work of a data analyst, data scientist and AI engineer, and approved each one. Every subject climbs from a first step to expert topics.
+
+![Lessons per subject, in four levels: Start, Build, Advanced, Expert](docs/media/subjects.webp)
+
 <details>
-<summary><strong>All 21 subjects</strong></summary>
+<summary><strong>Where each subject starts and where it ends</strong></summary>
 
 <br />
 
@@ -130,18 +155,7 @@ The worked prompts passed **28.6%** of the time and the plain tasks **20.5%**. T
 
 ## How it works
 
-```mermaid
-flowchart LR
-  T["Lessons as plain text"] --> C["core.js<br/>parser, progress, revision"]
-  C --> P["Pages"]
-  C --> M["memory.js<br/>search index"]
-  M --> G["Teacher"]
-  G <--> V["Worker: voice and hearing"]
-  P --> R["Workers: Python, R, JavaScript"]
-  P --> Q["SQLite"]
-  P --> L["Small language model"]
-  C <--> S[("Browser storage")]
-```
+![Lessons are plain text. core.js reads them and feeds the search index, the pages and the reward game. The pages use Python, R, SQLite and a small language model, all on this computer](docs/media/architecture.webp)
 
 The problem behind the architecture: a page opened from a folder may not load data files. The browser blocks it. Ordinary scripts are allowed. So everything is a script, from the lessons to the Python interpreter and the weights of the language model. That is why a double click is enough.
 
@@ -155,24 +169,25 @@ A few pieces worth reading:
 | [`js/streak.js`](js/streak.js) | Honest study time: the clock stops in another tab, after four quiet minutes, and asks a question if only the mouse has moved |
 | [`js/planets.js`](js/planets.js) | Gravity on round worlds, on a canvas, without a game engine |
 
-## Design decisions
+## How I designed it
 
-I wanted one place that prepares me for real data work: to learn, practise, test myself and understand. These are the decisions that shaped it, and the problems behind them.
+Every part began with my own requirement: the lessons, the games, the music, the rest screen, the reward. I used each version myself, decided what was wrong with it, and sent it back until it was what I had in mind. The reward game took three rounds.
 
-| The problem I saw | What I decided | What it became |
+![Three versions of the reward game. First: joining stars. Second: a small person on a planet with a garden. Final: planets that obey gradient descent and k-means](docs/media/game-story.webp)
+
+The first version is still there as one of the break games, so you can compare them yourself.
+
+| Part | What I did not accept | What I decided |
 |---|---|---|
-| Learning sites need an account, a connection and often a paid model | Everything must run without internet and without an online model | Python, R, SQL, the voices and a small language model are packed into the page |
-| Study timers count time when nobody is studying | Time only counts while the page is really in use | The timer pauses when you change the tab, and the streak needs real minutes |
-| Games in learning apps pull people away from learning | The game is a reward: it opens after seven days in a row, and it may not look like any game I know | Planets where k-means or gradient descent is the law of nature |
-| Explanations of code repeat the code in words | A complete beginner must understand it, also what a library is *for* | Line by line, with the value each line produced, and a bubble for every name |
-| Reading about prompts teaches little | You write a prompt and see a real answer | A prompt lab with 22 tasks that are checked by code |
-| It is easy to forget the break | After the focus time the page itself tells you to rest | The screen goes dark and offers a break |
-
-**What I took out again.** Knowing what to remove was as important:
-
-* **A human face for the teacher.** It was disturbing to look at. Now she is only a voice.
-* **The translation.** It covered only a part of the page. I prefer a complete product in one language to a half-finished one in many.
-* **The fast camera in the game.** It caused dizziness and tired eyes. Everything moves slowly now.
+| **Focus sounds** | The first three sounded the same | 16 clearly different sounds, which can be mixed |
+| **Teacher's voice** | It read like a machine, without any energy | A livelier voice, with a choice of accent and speed |
+| **Teacher's face** | A human face that was disturbing to look at | No face. She is only a voice |
+| **Code explanations** | "Brought in from a library" explains nothing | Say what the library is *for*, so that a complete beginner understands |
+| **Study time** | A clock that keeps running while I am in another tab | Only real study counts, and the streak depends on it |
+| **Breaks** | Having to remember the break myself | The page goes dark on its own |
+| **Prompt lessons** | Only reading about prompts | Write one and see a real answer |
+| **Translation** | Only a part of the page changed its language | Removed. One complete language is better than many half-finished ones |
+| **Internet and accounts** | Any part that stops without a connection | Everything runs offline |
 
 ### What has to pass before a change counts
 
