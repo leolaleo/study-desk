@@ -1,5 +1,5 @@
 /* (c) 2026 Abhirami Kathirvel. Study desk. All rights reserved, see LICENSE. */
-/* Missions for the prompt lab. task: what the answer must be, stuff: material, tests: [what is checked, function of the answer, kind], good: a prompt that usually works.
+/* Missions for the prompt lab. task: what the answer must be, stuff: material, tests: [what is checked, function of the answer, kind], good: a prompt with all points.
    Two kinds of checks: 'form' looks at length, lines and shape. 'fact' looks at whether the answer is right, complete and invents nothing.
    An answer passes only if both are fine. How good the checks are is measured in evaluation/evaluator-cases.js. */
 {

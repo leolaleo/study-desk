@@ -9,24 +9,62 @@
 
 A learning app for data and AI that runs completely in the browser, also **without internet**. I designed it to prepare myself for real data work: 2,308 lessons, 825 coding and SQL problems, a teacher you can ask, and a game where you walk through k-means.
 
-**[Try it live](https://leolaleo.github.io/study-desk/)** · [Results](#results) · [Architecture](#architecture) · [How I designed it](#how-i-designed-it) · [Run it](#run-it) · [Everything it does](#everything-it-does)
+**[Try it live](https://leolaleo.github.io/study-desk/)** · [The idea](#the-idea) · [How I designed it](#how-i-designed-it) · [Prompt lab](#prompt-engineering-the-prompt-is-the-work) · [Results](#results) · [Architecture](#architecture) · [Run it](#run-it) · [Everything it does](#everything-it-does)
 
 ![A tour: the start page, a lesson, running code, the line-by-line explanation, a solved problem and the teacher](docs/media/tour.gif)
 
 <sub>The progress in the pictures is example data.</sub>
 
-## What is behind it
+## The idea
 
-| | |
+Courses are good at giving material. They are less good at the things around it: staying with it, resting, noticing what you only believe you know. I designed Study desk around these things.
+
+| The problem | What I designed |
 |---|---|
-| **A search engine, measured** | BM25 with spelling repair and a measure of confidence. Compared with five other methods on 3,257 questions. The first version lost, the present one wins on 2,915 of them and is level on the rest |
-| **An evaluator, evaluated** | Code decides whether a language model solved a task. The first evaluator accepted 49 of 162 answers that were wrong on purpose. Now form and facts are checked apart |
-| **Language model, Python, R, SQL and voice in the browser** | No server and no installation. After each change a test on GitHub switches the network off and tries all of them |
-| **Statistics that admit doubt** | Held-out questions, paired bootstrap by lesson, ablation, error analysis in SQL, and a list of what the numbers do not show |
+| You read a lesson and forget it | It comes back after 1, 3, 7, 16, 35, 90 and 180 days. While it fades, its title loses letters |
+| You are sure, and wrong | After each answer you say how sure you were. *Sure and wrong* comes back first |
+| Code is explained in words that are harder than the code | One simple sentence for each line, with the value that the line really produced |
+| Study time that is not study time | The clock stops when you leave the page. The streak counts only real work |
+| Learning without rest | After 25 minutes the screen goes dark by itself and becomes rain, stars or the sea |
+| Rewards that have nothing to do with learning | Seven days in a row open a planet where the law of nature is an idea from a lesson |
+| Tools that need an account, a server or the internet | One folder. Double-click, and everything works offline |
 
-Everything is in one notebook: **[evaluation/evaluation.ipynb](evaluation/evaluation.ipynb)**
+## How I designed it
+
+Every part began with my own requirement: the lessons, the games, the music, the rest screen, the reward. I used each version myself, decided what was wrong with it, and sent it back until it was what I had in mind. The reward game took three rounds.
+
+![Three versions of the reward game. First: joining stars. Second: a small person on a planet with a garden. Final: planets that obey gradient descent and k-means](docs/media/game-story.webp)
+
+| Part | What I did not accept | What I decided |
+|---|---|---|
+| **Focus sounds** | The first three sounded the same | 16 clearly different sounds, which can be mixed |
+| **Teacher's voice** | It read like a machine, without any energy | A livelier voice, with a choice of accent and speed |
+| **Teacher's face** | A human face that was disturbing to look at | No face. She is only a voice |
+| **Code explanations** | "Brought in from a library" explains nothing | Say what the library is *for*, so that a complete beginner understands |
+| **Study time** | A clock that keeps running while I am in another tab | Only real study counts, and the streak depends on it |
+| **Breaks** | Having to remember the break myself | The page goes dark on its own |
+| **Prompt lab** | A small model gave wrong answers to good prompts | The page judges the prompt itself. The model is only an extra |
+| **Translation** | Only a part of the page changed its language | Removed. One complete language is better than many half-finished ones |
+| **Internet and accounts** | Any part that stops without a connection | Everything runs offline |
+
+## Prompt engineering: the prompt is the work
+
+A prompt is a briefing. The reader knows nothing about your situation, so everything that matters has to be in it. In the prompt lab you get 22 situations: a label for a shop, a letter that hides an order, data for a program, the house rules for the assistant of a library. You write the briefing, and the page tells you **what is still missing**.
+
+![A mission in the prompt lab: the prompt on the left, and on the right the points that this prompt has to contain](docs/media/mission.webp)
+
+| Design decision | Why |
+|---|---|
+| **Judge the prompt, not the luck of one answer** | The first version sent the prompt to a small model and judged the answer. Good prompts failed because the model was weak. Now each mission has its own points, 97 in total |
+| **Say what is missing, and why it matters** | "It cannot see your tables. The table is called orders" helps more than a score |
+| **Rules that can be read** | No language model decides. [`content/prompt-points.js`](content/prompt-points.js) shows every rule, so every rule can be tested |
+| **Test the judge** | 44 good prompts must pass. In 66 weak ones the page must name the point that is missing. Copying the task into the box is never enough. The [test](tools/test-prompts.js) runs after each change |
+
+The techniques behind the missions, from a clear job to examples, fences around foreign text and a way out when the answer is not there, are taught in 104 lessons.
 
 ## Results
+
+The comparisons, the charts and their limits are in one notebook: **[evaluation/evaluation.ipynb](evaluation/evaluation.ipynb)**
 
 ### 1. Does the teacher find the right lesson?
 
@@ -47,31 +85,22 @@ She has no language model. She searches 2,308 lessons and must find the one that
 * **Search by meaning is the next step.** Word vectors alone are much worse, but together with the words they find more. They are not built in yet: 16 MB for a few more hits in a hundred.
 * **Repairing typing mistakes is the most useful part.** Without it, two mistakes in a question cut the mean reciprocal rank from 0.40 to 0.24. With it, it stays at 0.37.
 
-### 2. Can the evaluator be trusted?
+### 2. Can the answer check be trusted?
 
-In the prompt lab you write a prompt, a model answers, and code checks the answer. A review from outside gave the first evaluator "Cats eat fish." as an explanation of gravity. It passed. So the evaluator got a test of its own: 222 answers, some right, some wrong on purpose.
+A check that accepts everything is worse than none. In the prompt lab you can also try your prompt on a model, and then code checks the answer. This check got a test of its own, and failed it at first.
 
-| | first version | now |
+| 222 answers, right or wrong on purpose | First version | Now |
 |---|---:|---:|
 | Wrong answers that pass | 49 of 162 | 0 of 162 |
 | Right answers that fail | 1 of 60 | 0 of 60 |
-| Real answers of the small model that pass | 92 of 420 | 48 of 420 |
 
-The zeros only say that the known holes are closed. Some of the 48 are still wrong: a winter jacket "perfect for a hot day" passes. How often that happens has to be decided by a person, and [this page](https://leolaleo.github.io/study-desk/evaluation/label/) is made for it.
-
-### 3. Does a better prompt help a very small model?
-
-21 tasks, two wordings, ten answers each, from a model with 135 million weights.
-
-![Share of answers that are right in form and facts, for the plain task and the worked prompt](evaluation/figures/prompts.png)
-
-The worked prompts are right in **16%** of the answers and the plain tasks in **7%**. The difference of 9.5 points is not certain: the 95% interval runs from -1 to +23. With the first evaluator the same answers gave +14 points and an interval above zero. **A weak evaluator would have turned a "perhaps" into a "yes".**
+The zeros say that the known holes are closed, not that there are no others. The story of the 49, and what a weak check would have made me believe, is in [evaluation](evaluation/README.md).
 
 ## Architecture
 
-![Lessons are plain text. core.js reads them and feeds the search index, the pages and the reward game. The pages use Python, R, SQLite and a small language model, all on this computer](docs/media/architecture.webp)
+![Lessons are plain text. core.js reads them and feeds the search index, the pages and the reward game. The pages use Python, R, SQLite and the prompt check, all on this computer](docs/media/architecture.webp)
 
-The problem behind the architecture: a page opened from a folder may not load data files. The browser blocks it. Ordinary scripts are allowed. So everything is a script, from the lessons to the Python interpreter and the weights of the language model. That is why a double click is enough.
+The problem behind the architecture: a page opened from a folder may not load data files. The browser blocks it. Ordinary scripts are allowed. So everything is a script, from the lessons to the Python interpreter and the voice. That is why a double click is enough.
 
 A few pieces worth reading:
 
@@ -79,37 +108,21 @@ A few pieces worth reading:
 |---|---|
 | [`js/memory.js`](js/memory.js) | Search with BM25, repair of typing mistakes, and a measure of how much of a question the best lesson really covers |
 | [`tools/walk.py`](tools/walk.py) | A program that explains programs. It reads the syntax tree, runs the code once, and writes one sentence for each line with the real value |
+| [`content/prompt-points.js`](content/prompt-points.js) | What a good prompt has to say, as rules that can be read and tested |
 | [`js/run.js`](js/run.js) | Python in a background worker, from files on disk, without a server. An endless loop is stopped after 60 seconds |
 | [`js/streak.js`](js/streak.js) | Honest study time: the clock stops in another tab, after four quiet minutes, and asks a question if only the mouse has moved |
 | [`js/planets.js`](js/planets.js) | Gravity on round worlds, on a canvas, without a game engine |
 
-## How I designed it
-
-Every part began with my own requirement: the lessons, the games, the music, the rest screen, the reward. I used each version myself, decided what was wrong with it, and sent it back until it was what I had in mind. The reward game took three rounds.
-
-![Three versions of the reward game. First: joining stars. Second: a small person on a planet with a garden. Final: planets that obey gradient descent and k-means](docs/media/game-story.webp)
-
-| Part | What I did not accept | What I decided |
-|---|---|---|
-| **Focus sounds** | The first three sounded the same | 16 clearly different sounds, which can be mixed |
-| **Teacher's voice** | It read like a machine, without any energy | A livelier voice, with a choice of accent and speed |
-| **Teacher's face** | A human face that was disturbing to look at | No face. She is only a voice |
-| **Code explanations** | "Brought in from a library" explains nothing | Say what the library is *for*, so that a complete beginner understands |
-| **Study time** | A clock that keeps running while I am in another tab | Only real study counts, and the streak depends on it |
-| **Breaks** | Having to remember the break myself | The page goes dark on its own |
-| **Prompt lessons** | Only reading about prompts | Write one and see a real answer |
-| **Translation** | Only a part of the page changed its language | Removed. One complete language is better than many half-finished ones |
-| **Internet and accounts** | Any part that stops without a connection | Everything runs offline |
-
-### What has to pass before a change counts
+## What has to pass before a change counts
 
 | Check | What it catches |
 |---|---|
 | [`tools/check.js`](tools/check.js) | the format of all lessons, problems and questions, and all 313 SQL queries, which are really run |
 | [`tools/check_code.py`](tools/check_code.py) | 2,230 pieces of Python: every example runs, every model solution passes its own tests |
 | [`tools/test-search.js`](tools/test-search.js) | each step of the search alone: words, spelling, score, names, confidence, passages |
+| [`tools/test-prompts.js`](tools/test-prompts.js) | whether the prompt check accepts good prompts and finds what is missing in weak ones |
 | [`tools/check-teacher.js`](tools/check-teacher.js) | whether she finds known lessons and admits when a topic is not there |
-| [`evaluation/check_evaluator.py`](evaluation/check_evaluator.py) | whether the evaluator accepts wrong answers or rejects right ones |
+| [`evaluation/check_evaluator.py`](evaluation/check_evaluator.py) | whether the answer check accepts wrong answers or rejects right ones |
 | [`tools/check_offline.py`](tools/check_offline.py) | whether every engine works with the network switched off |
 
 All of them run on GitHub after each change. How the content was read and corrected is in [docs/how-it-was-checked.md](docs/how-it-was-checked.md).
@@ -126,7 +139,7 @@ All of them run on GitHub after each change. How the content was read and correc
 ```sh
 node tools/check.js
 node tools/check-teacher.js
-node --test tools/test-search.js
+node --test tools/test-search.js tools/test-prompts.js
 pip install -r tools/requirements.txt    # Python 3.12, the versions that ship with the desk
 python tools/check_code.py
 pip install playwright && playwright install chromium
@@ -161,9 +174,9 @@ python/ rlang/ lib/ voice/ read/ llm/     engines made by others, see NOTICE.md
 
 * No outside expert has reviewed the lessons. Expect mistakes among 2,308 of them. Each lesson has a place to note one.
 * So far one person has studied with it. Whether others learn better with it has not been measured.
-* The evaluator has not been compared with the judgement of a person yet.
+* The prompt check looks for words and shapes. A strange but good prompt can miss a point, and a prompt that only collects the right words can pass.
 * The search counts words. A question that means the same in completely different words is often missed.
-* The built-in language model is tiny. It is good for seeing what a prompt changes, not for answers.
+* You can also try a prompt on a tiny language model inside the page. It is an extra and [often wrong](evaluation/README.md#a-better-prompt-for-a-very-small-model). No other part of the desk depends on it.
 * The content is from December 2026.
 
 ## Everything it does
@@ -194,9 +207,7 @@ The game is a reward and not a trap. It closes after three trips or 30 minutes, 
 
 ![The explanation under a solution](docs/media/explained.webp)
 
-**Prompt lab.** You write a prompt, a model answers, and code checks the result. "Write it nicely" is not a test. "Exactly three lines, each under 16 words" is.
-
-![A mission in the prompt lab](docs/media/mission.webp)
+**Prompt lab.** 22 situations to write a prompt for, [described above](#prompt-engineering-the-prompt-is-the-work).
 
 **Test.** 342 real-life cases, quick rounds, timed exams and flashcards. After each answer you say whether you were sure. *Sure and wrong* is a blind spot, and it comes back first.
 

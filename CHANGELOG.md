@@ -2,6 +2,7 @@
 
 ## After 1.0
 
+* **The prompt lab now judges the prompt.** Each of the 22 missions has a list of points that a good briefing must contain. The page finds what is missing, without a language model, and shows a right answer to compare with. The small built-in model was too often wrong to stand in the middle. It is an extra now
 * **The evaluator of the prompt lab was wrong, and is repaired.** It accepted empty answers and nonsense for some tasks. Now form and facts are checked apart, and it has a test with 222 answers
 * **The prompt experiment was done again** with the complete answers. The numbers in version 1.0 (20.5 and 28.6 percent) were too good
 * **Search:** the same results, but written in small named steps with tests for each. The confidence intervals now draw whole lessons

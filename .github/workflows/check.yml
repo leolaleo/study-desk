@@ -12,6 +12,7 @@ jobs:
       - run: node tools/check.js
       - run: node tools/check-teacher.js
       - run: node --test tools/test-search.js
+      - run: node --test tools/test-prompts.js
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -r tools/requirements.txt   # the versions that ship with the desk

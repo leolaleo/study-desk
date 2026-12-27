@@ -10,7 +10,7 @@ const LLM = {
   w:null, key:load('desk.key', {}), models:{},
   /* which engines can be used here, best first */
   async list() {
-    const o = []; if (!LOCAL) { if (sample) o.push(['host', 'The model of this website', 'In this page, with your account']); } else { if (sample) o.push(['ollama', `Ollama: ${S.set.model}`, 'On your computer, without the internet']); if (!onPhoneFile()) o.push(['small', 'Small model inside this page', 'SmolLM2 with 135 million weights. Works without the internet. It is weak, so it shows at once if a prompt is good']); }
+    const o = []; if (!LOCAL) { if (sample) o.push(['host', 'The model of this website', 'In this page, with your account']); } else { if (sample) o.push(['ollama', `Ollama: ${S.set.model}`, 'On your computer, without the internet']); if (!onPhoneFile()) o.push(['small', 'Small model inside this page', 'SmolLM2 with 135 million weights. Works without the internet. It is often wrong']); }
     if ('LanguageModel' in self) try { const a = await LanguageModel.availability(); if (a !== 'unavailable') o.push(['chrome', 'Gemini Nano in Chrome', a === 'available' ? 'On your computer' : 'Chrome loads it once, a few gigabytes']); } catch {}
     if (LOCAL) for (const k in SERVICES) if (this.key[k]?.k) o.push([k, `${SERVICES[k].n}: ${this.key[k].m || 'choose a model'}`, 'Online, with your key']); return o;
   },
