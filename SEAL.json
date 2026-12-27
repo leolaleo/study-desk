@@ -1,8 +1,8 @@
 {
  "project": "Study desk",
  "author": "Abhirami Kathirvel",
- "date": "2026-12-27T01:47:41+00:00",
- "seal": "6ded6420a2d58b21c39cead8a43b30b4c6baf8a053c05998d62c5f6b6087e292",
+ "date": "2026-12-27T01:49:14+00:00",
+ "seal": "5c97812d9f2d19234a103cc9fba2a0fbb6916c9cbb861cd32a3f9a86ae558aed",
  "files": {
   "content/bi-hundred.js": "ddc700c9c608e12c0ac834d3ca241e5591ea1284e2ec968918b9bef1296981a6",
   "content/bio-hundred.js": "c2f1f70a160a77a3a91271afaa7f8b9ffae231a3fd311c60dfe97ce93dc1f4a7",
@@ -76,7 +76,7 @@
   "content/guide-time-hundred.js": "607ffd2775eb5d4c53e41db5bfd0ee5086975f464646e1cec0d7dc34dc2ee9fb",
   "content/guide-vision-hundred.js": "4b0a93a9ffd77eac4d741387cf39de2dee74cddcf68f6baf77bbdc88bc67f2c6",
   "content/maths-hundred.js": "199b890b256db57ecf21c2d02059f659447a6a9811b8d711865821ae940e462e",
-  "content/missions.js": "98cfa9d450cdd248e879a09c91e1bc5e27e5258406752ddf2d05bd5e02b35648",
+  "content/missions.js": "155de1b200323018ea1b1b5c1166f25cf7fcfc55bf3ed5ccda2ddeaf66d72475",
   "content/ml-core.js": "ff5e1b9e3f13de0a950f70527d55be9a00ed75ed973fb8c1424301e270593bad",
   "content/ml-hundred.js": "f89fc60d8f617b55210906e0098955206ac351520a20b836c1c8fb3319900e14",
   "content/ml-more.js": "55b4267fae04722297fd88a23b3089e264e54b875212a093f3fe5ca4f3fb5574",

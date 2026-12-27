@@ -36,5 +36,5 @@
   ];
   /* Tasks with one exact answer. Here code can decide what is right. In all other tasks the answer is free text:
      the checks only find known mistakes there, and a person has to read it. Why: evaluation/README.md, “Where rules end” */
-  for (const m of MISSIONS) m.exact = 'oneword names json label mails spelling cities sums fun sql'.split(' ').includes(m.id);
+  for (const m of window.MISSIONS) m.exact = 'oneword names json label mails spelling cities sums fun sql'.split(' ').includes(m.id);
 }
