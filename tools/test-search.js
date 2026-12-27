@@ -3,7 +3,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..');
 Object.assign(global, {window:global, localStorage:{getItem:() => null, setItem() {}}, document:{querySelector:() => null, querySelectorAll:() => []}, location:{protocol:'file:', hash:''}, LAB_IN:{}, LOCAL:true, teacher:() => 'Grace'});
 const read = f => fs.readFileSync(path.join(root, f), 'utf8').replace("'use strict';", '');
-const texts = fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js')).map(f => 'content/' + f);
+const texts = fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js') || (a < b ? -1 : 1)).map(f => 'content/' + f);
 vm.runInThisContext([...texts, 'js/core.js', 'js/memory.js'].map(read).join('\n') + '\n;globalThis.X = {M:Memory, bm25, SEARCH};');
 const {M, bm25, SEARCH} = X; M.build();
 

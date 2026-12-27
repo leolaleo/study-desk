@@ -60,7 +60,7 @@
   /* the prompt without the given text, so that words inside the text do not count as yours */
   const own = (m, p) => { if (!m.stuff) return p; let s = p; for (const l of m.stuff.split('\n')) s = s.split(l.trim()).join(' … '); return s; };
   const inside = (m, p) => { const a = flat(p), w = flat(m.stuff).split(' '), n = w.filter(x => a.includes(x)).length; return n / w.length >= .95; };
-  for (const m of MISSIONS) {
+  for (const m of window.MISSIONS) {
     m.brief = [...(B[m.id] || [])]; m.right = RIGHT[m.id]; m.own = p => own(m, p); if (m.stuff) m.brief.push(['the text itself', p => inside(m, p), 'It cannot see this page. Put the text into your prompt.', true]);
   }
   /* [[is it there, what, what to do if not], ...] */

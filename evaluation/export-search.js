@@ -9,7 +9,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib'), root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 Object.assign(global, {window:global, localStorage:{getItem:() => null, setItem() {}}, document:{querySelector:() => null, querySelectorAll:() => []}, location:{protocol:'file:', hash:''}, LAB_IN:{}, LOCAL:true, teacher:() => 'Grace'});
-const texts = fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js')).map(f => 'content/' + f);
+const texts = fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js') || (a < b ? -1 : 1)).map(f => 'content/' + f);
 vm.runInThisContext([...texts, 'js/core.js', 'js/memory.js'].map(f => read(f).replace("'use strict';", '')).join('\n') + '\n;globalThis.X = {L:LESSONS, C:CASES, M:Memory, plain};');
 const {L, C, M, plain} = X, by = Object.fromEntries(L.map(l => [l.id, l]));
 const csv = rows => rows.map(r => r.map(x => /[",\n]/.test(x = String(x)) ? `"${x.replace(/"/g, '""')}"` : x).join(',')).join('\n') + '\n', save = (f, rows) => { fs.writeFileSync(path.join(__dirname, f), zlib.gzipSync(csv(rows), {level:9, mtime:0})); console.log(f, rows.length - 1, 'rows'); };

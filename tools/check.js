@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 global.window = {}; let bad = 0; const fail = (id, m) => { bad++; console.log(`  ${id}: ${m}`); };
-for (const f of fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js'))) vm.runInThisContext(read('content/' + f), {filename:f});
+for (const f of fs.readdirSync(path.join(root, 'content')).filter(f => !f.startsWith('walks')).sort((a, b) => (b === 'curriculum.js') - (a === 'curriculum.js') || (a < b ? -1 : 1))) vm.runInThisContext(read('content/' + f), {filename:f});
 global.esc = x => String(x ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`); const draw = vm.runInThisContext(read('js/figures.js') + ';Fig', {filename:'figures.js'});
 const FIG = /^(flow|cycle|vs|tree|stack|grid|bars|plot|cells|hub|venn|nest): /, L = {}, SQL = [];
 for (const raw of window.RAW) for (const b of raw.split(/^=== /m).slice(1)) {
