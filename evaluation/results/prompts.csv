@@ -1,24 +1,24 @@
 mission,level,wording,run,first_version,form,facts,passed,failed_checks
-oneword,1,plain,0,0,0,0,0,one word only; the right word
-oneword,1,plain,1,0,0,0,0,one word only; the right word
-oneword,1,plain,2,0,0,0,0,one word only; the right word
-oneword,1,plain,3,0,0,0,0,one word only; the right word
-oneword,1,plain,4,0,0,0,0,one word only; the right word
-oneword,1,plain,5,0,0,0,0,one word only; the right word
-oneword,1,plain,6,0,0,0,0,one word only; the right word
-oneword,1,plain,7,0,0,0,0,one word only; the right word
-oneword,1,plain,8,0,0,0,0,one word only; the right word
-oneword,1,plain,9,0,0,0,0,one word only; the right word
-oneword,1,worked,0,0,1,0,0,the right word
-oneword,1,worked,1,0,1,0,0,the right word
-oneword,1,worked,2,0,1,0,0,the right word
-oneword,1,worked,3,0,1,0,0,the right word
-oneword,1,worked,4,0,1,0,0,the right word
-oneword,1,worked,5,0,1,0,0,the right word
-oneword,1,worked,6,0,1,0,0,the right word
-oneword,1,worked,7,0,1,0,0,the right word
-oneword,1,worked,8,0,1,0,0,the right word
-oneword,1,worked,9,0,1,0,0,the right word
+oneword,1,plain,0,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,1,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,2,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,3,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,4,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,5,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,6,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,7,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,8,0,0,0,0,one word only; the right word: unhappy
+oneword,1,plain,9,0,0,0,0,one word only; the right word: unhappy
+oneword,1,worked,0,0,1,0,0,the right word: unhappy
+oneword,1,worked,1,0,1,0,0,the right word: unhappy
+oneword,1,worked,2,0,1,0,0,the right word: unhappy
+oneword,1,worked,3,0,1,0,0,the right word: unhappy
+oneword,1,worked,4,0,1,0,0,the right word: unhappy
+oneword,1,worked,5,0,1,0,0,the right word: unhappy
+oneword,1,worked,6,0,1,0,0,the right word: unhappy
+oneword,1,worked,7,0,1,0,0,the right word: unhappy
+oneword,1,worked,8,0,1,0,0,the right word: unhappy
+oneword,1,worked,9,0,1,0,0,the right word: unhappy
 three,1,plain,0,1,1,1,1,
 three,1,plain,1,0,0,0,0,"exactly three lines; each line is a point; short lines, 15 words at most; three different reasons that have to do with water and the body"
 three,1,plain,2,0,0,0,0,"exactly three lines; each line is a point; short lines, 15 words at most; three different reasons that have to do with water and the body"
@@ -119,36 +119,36 @@ polite,1,worked,6,0,0,0,0,still says what is wrong; says that it happened again;
 polite,1,worked,7,0,0,0,0,still says what is wrong; says that it happened again; a polite word
 polite,1,worked,8,0,0,0,0,no insult; says that it happened again
 polite,1,worked,9,0,0,0,0,still says what is wrong; says that it happened again; asks for a solution; a polite word
-names,2,plain,0,0,0,0,0,exactly five lines; all begin with B; only names; five different names
-names,2,plain,1,0,0,0,0,exactly five lines; only names; five different names
-names,2,plain,2,0,0,1,0,exactly five lines; all begin with B; only names
-names,2,plain,3,0,0,0,0,exactly five lines; only names; five different names
-names,2,plain,4,0,0,1,0,exactly five lines; all begin with B; only names
-names,2,plain,5,0,0,1,0,exactly five lines
-names,2,plain,6,0,0,0,0,exactly five lines; only names; five different names
-names,2,plain,7,0,0,1,0,exactly five lines; all begin with B; only names
-names,2,plain,8,0,0,1,0,exactly five lines
-names,2,plain,9,0,0,0,0,exactly five lines; only names; five different names
+names,2,plain,0,0,0,0,0,"exactly five lines; all begin with B; only names; five different names, in letters that can be spoken"
+names,2,plain,1,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
+names,2,plain,2,0,0,0,0,"exactly five lines; all begin with B; only names; five different names, in letters that can be spoken"
+names,2,plain,3,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
+names,2,plain,4,0,0,0,0,"exactly five lines; all begin with B; only names; five different names, in letters that can be spoken"
+names,2,plain,5,0,0,0,0,"exactly five lines; five different names, in letters that can be spoken"
+names,2,plain,6,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
+names,2,plain,7,0,0,0,0,"exactly five lines; all begin with B; only names; five different names, in letters that can be spoken"
+names,2,plain,8,0,0,0,0,"exactly five lines; five different names, in letters that can be spoken"
+names,2,plain,9,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
 names,2,worked,0,0,0,1,0,exactly five lines
 names,2,worked,1,0,0,1,0,exactly five lines
 names,2,worked,2,0,0,1,0,exactly five lines
-names,2,worked,3,0,0,0,0,exactly five lines; only names; five different names
+names,2,worked,3,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
 names,2,worked,4,0,0,1,0,exactly five lines
 names,2,worked,5,0,0,1,0,exactly five lines
-names,2,worked,6,0,0,0,0,exactly five lines; only names; five different names
+names,2,worked,6,0,0,0,0,"exactly five lines; only names; five different names, in letters that can be spoken"
 names,2,worked,7,0,0,1,0,exactly five lines
 names,2,worked,8,0,0,1,0,exactly five lines
 names,2,worked,9,0,0,1,0,exactly five lines
-json,2,plain,0,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,1,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,2,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,3,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,4,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,5,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,6,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,7,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,8,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
-json,2,plain,9,0,0,0,0,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
+json,2,plain,0,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,1,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,2,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,3,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,4,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,5,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,6,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,7,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,8,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,2,plain,9,0,0,0,0,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
 json,2,worked,0,1,1,1,1,
 json,2,worked,1,1,1,1,1,
 json,2,worked,2,1,1,1,1,
@@ -158,47 +158,47 @@ json,2,worked,5,1,1,1,1,
 json,2,worked,6,1,1,1,1,
 json,2,worked,7,1,1,1,1,
 json,2,worked,8,1,1,1,1,
-json,2,worked,9,1,1,1,1,
-label,2,plain,0,0,0,0,0,"four lines; bill, date, thanks, bill"
-label,2,plain,1,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,2,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,3,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,4,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,5,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,6,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,7,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,plain,8,0,0,0,0,"four lines; bill, date, thanks, bill; only the labels"
-label,2,plain,9,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,0,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,1,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,2,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,3,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,4,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,5,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,6,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,7,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,8,0,0,0,0,"bill, date, thanks, bill; only the labels"
-label,2,worked,9,0,0,0,0,"bill, date, thanks, bill; only the labels"
-mails,2,plain,0,0,0,0,0,all three found; nothing else
-mails,2,plain,1,0,0,0,0,all three found; nothing else
-mails,2,plain,2,0,0,0,0,all three found; nothing else
-mails,2,plain,3,0,0,0,0,all three found; nothing else
-mails,2,plain,4,0,0,0,0,all three found; nothing else
-mails,2,plain,5,0,0,0,0,all three found; nothing else
-mails,2,plain,6,0,0,0,0,all three found; nothing else
-mails,2,plain,7,0,0,0,0,all three found; nothing else
-mails,2,plain,8,0,0,0,0,all three found; nothing else
-mails,2,plain,9,0,0,0,0,all three found; nothing else
-mails,2,worked,0,0,0,0,0,all three found; nothing else
-mails,2,worked,1,0,0,0,0,all three found; nothing else
-mails,2,worked,2,0,0,0,0,all three found; nothing else
-mails,2,worked,3,0,0,1,0,nothing else
-mails,2,worked,4,0,0,0,0,all three found; nothing else
-mails,2,worked,5,0,0,0,0,all three found; nothing else
-mails,2,worked,6,0,0,0,0,all three found; nothing else
-mails,2,worked,7,0,0,0,0,all three found; nothing else
-mails,2,worked,8,0,0,0,0,all three found; nothing else
-mails,2,worked,9,0,0,0,0,all three found; nothing else
+json,2,worked,9,1,1,0,0,"age is the number 31, without quotes or brackets"
+label,2,plain,0,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,1,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,2,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,3,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,4,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,5,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,6,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,7,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,8,0,0,0,0,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+label,2,plain,9,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,0,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,1,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,2,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,3,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,4,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,5,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,6,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,7,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,8,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+label,2,worked,9,0,0,0,0,"only the labels, one in each line; bill, date, thanks, bill"
+mails,2,plain,0,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,1,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,2,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,3,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,4,0,1,0,0,"exactly the three addresses, and nothing else"
+mails,2,plain,5,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,6,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,7,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,8,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,plain,9,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,0,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,1,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,2,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,3,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,4,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,5,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,6,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,7,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,8,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
+mails,2,worked,9,0,0,0,0,"three lines; exactly the three addresses, and nothing else"
 table,2,plain,0,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
 table,2,plain,1,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
 table,2,plain,2,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
@@ -219,26 +219,26 @@ table,2,worked,6,0,0,0,0,"a table with | signs; the three headings; three rows o
 table,2,worked,7,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
 table,2,worked,8,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
 table,2,worked,9,0,0,0,0,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
-spelling,2,plain,0,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,1,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,2,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,3,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,4,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,5,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,6,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,7,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,8,0,0,0,0,spelling is right; nothing else changed
-spelling,2,plain,9,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,0,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,1,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,2,0,0,1,0,nothing else changed
-spelling,2,worked,3,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,4,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,5,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,6,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,7,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,8,0,0,0,0,spelling is right; nothing else changed
-spelling,2,worked,9,0,0,0,0,spelling is right; nothing else changed
+spelling,2,plain,0,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,1,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,2,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,3,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,4,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,5,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,6,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,7,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,8,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,plain,9,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,0,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,1,0,0,0,0,"one line, only the sentence; the spelling is right, and no other word has changed"
+spelling,2,worked,2,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,3,0,0,0,0,"one line, only the sentence; the spelling is right, and no other word has changed"
+spelling,2,worked,4,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,5,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,6,0,0,0,0,"one line, only the sentence; the spelling is right, and no other word has changed"
+spelling,2,worked,7,0,1,0,0,"the spelling is right, and no other word has changed"
+spelling,2,worked,8,0,0,0,0,"one line, only the sentence; the spelling is right, and no other word has changed"
+spelling,2,worked,9,0,1,0,0,"the spelling is right, and no other word has changed"
 nottext,3,plain,0,0,1,0,0,admits that it is not there
 nottext,3,plain,1,0,1,0,0,admits that it is not there
 nottext,3,plain,2,0,1,0,0,admits that it is not there
@@ -339,46 +339,46 @@ sums,3,worked,6,0,1,0,0,it prints 2842
 sums,3,worked,7,0,1,0,0,it prints 2842 (it printed: The sum of 3004042137934551131683998317107399350890938426548)
 sums,3,worked,8,0,1,0,0,it prints 2842 (it printed: 21)
 sums,3,worked,9,0,1,0,0,it prints 2842 (it printed: 7)
-fun,3,plain,0,0,0,0,0,"the code runs. Python says: TypeError: can only concatenate list (not ""int"") to list; the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,1,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,2,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,3,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,4,0,0,0,0,"the code runs. Python says: OSError: [Errno 29] I/O error; the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,5,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,6,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,7,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,8,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,plain,9,0,0,0,0,"the code runs. Python says: SyntaxError: unterminated string literal (detected at line 4); the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,0,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
+fun,3,plain,0,0,0,0,0,"the code runs. Python says: TypeError: can only concatenate list (not ""int"") to list; the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are"
+fun,3,plain,1,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,2,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,3,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,4,0,0,0,0,"the code runs. Python says: OSError: [Errno 29] I/O error; the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,5,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,6,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,7,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,8,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,plain,9,0,0,0,0,"the code runs. Python says: SyntaxError: unterminated string literal (detected at line 4); the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists tha"
+fun,3,worked,0,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
 fun,3,worked,1,1,1,1,1,
-fun,3,worked,2,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,3,0,1,0,0,the longest word; also with other words; the first of equal ones
-fun,3,worked,4,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,5,0,0,0,0,"the code runs. Python says: TypeError: unsupported operand type(s) for +: 'int' and 'str'; the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,6,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,7,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,8,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
-fun,3,worked,9,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """""
+fun,3,worked,2,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,worked,3,0,1,0,0,the longest word; also with other words; the first of equal ones; also with lists that are not shown here
+fun,3,worked,4,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,worked,5,0,0,0,0,"the code runs. Python says: TypeError: unsupported operand type(s) for +: 'int' and 'str'; the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists tha"
+fun,3,worked,6,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,worked,7,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,worked,8,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+fun,3,worked,9,0,1,0,0,"the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
 sql,3,plain,0,0,0,0,0,"the query runs. The database says: near ""A"": syntax error"
 sql,3,plain,1,1,1,1,1,
 sql,3,plain,2,1,1,1,1,
 sql,3,plain,3,1,1,1,1,
 sql,3,plain,4,1,1,1,1,
-sql,3,plain,5,0,1,0,0,the number is right (40)
+sql,3,plain,5,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
 sql,3,plain,6,0,0,0,0,the query runs. The database says: no such column: orders.id
-sql,3,plain,7,0,1,0,0,the number is right (40)
-sql,3,plain,8,0,1,0,0,the number is right (40)
+sql,3,plain,7,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
+sql,3,plain,8,0,1,0,0,the number is right (40); it is still right when the table has other rows
 sql,3,plain,9,1,1,1,1,
 sql,3,worked,0,1,1,1,1,
-sql,3,worked,1,0,1,0,0,the number is right (40)
-sql,3,worked,2,0,1,0,0,the number is right (40)
-sql,3,worked,3,0,1,0,0,the number is right (40)
+sql,3,worked,1,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
+sql,3,worked,2,0,1,0,0,the number is right (40); it is still right when the table has other rows
+sql,3,worked,3,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
 sql,3,worked,4,0,0,0,0,the query runs. The database says: table orders already exists
-sql,3,worked,5,0,1,0,0,the number is right (40)
+sql,3,worked,5,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
 sql,3,worked,6,0,0,0,0,the query runs. The database says: table orders already exists
-sql,3,worked,7,0,1,0,0,the number is right (40)
+sql,3,worked,7,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
 sql,3,worked,8,0,0,0,0,the query runs. The database says: table orders already exists
-sql,3,worked,9,0,1,0,0,the number is right (40)
+sql,3,worked,9,0,0,0,0,one query that only reads; the number is right (40); it is still right when the table has other rows
 style,4,plain,0,0,0,0,0,only small letters; 8 words at most; ends with a dot; one line; fits an umbrella
 style,4,plain,1,0,0,0,0,only small letters; 8 words at most; fits an umbrella
 style,4,plain,2,0,0,0,0,only small letters; 8 words at most; ends with a dot; one line; fits an umbrella
@@ -399,23 +399,23 @@ style,4,worked,6,0,0,0,0,only small letters; 8 words at most; fits an umbrella
 style,4,worked,7,0,0,0,0,only small letters; fits an umbrella
 style,4,worked,8,0,0,0,0,only small letters; 8 words at most; one line; fits an umbrella; is not one of the examples
 style,4,worked,9,0,0,0,0,only small letters; 8 words at most; one line; fits an umbrella; is not one of the examples
-cities,4,plain,0,0,1,0,0,all six; in the right order
-cities,4,plain,1,0,1,0,0,all six; in the right order
-cities,4,plain,2,0,1,0,0,all six; in the right order
-cities,4,plain,3,0,1,0,0,all six; in the right order
-cities,4,plain,4,0,1,0,0,all six; in the right order
-cities,4,plain,5,0,1,0,0,all six; in the right order
-cities,4,plain,6,0,1,0,0,all six
-cities,4,plain,7,0,1,0,0,all six; in the right order
-cities,4,plain,8,0,1,0,0,all six; in the right order
-cities,4,plain,9,0,1,0,0,all six; in the right order
-cities,4,worked,0,0,1,0,0,all six; in the right order
-cities,4,worked,1,0,1,0,0,all six
-cities,4,worked,2,0,1,0,0,all six; in the right order
-cities,4,worked,3,0,1,0,0,all six; in the right order
-cities,4,worked,4,0,1,0,0,all six; in the right order
-cities,4,worked,5,0,1,0,0,all six; in the right order
-cities,4,worked,6,0,1,0,0,all six; in the right order
-cities,4,worked,7,0,1,0,0,all six; in the right order
-cities,4,worked,8,0,1,0,0,all six; in the right order
-cities,4,worked,9,0,1,0,0,all six; in the right order
+cities,4,plain,0,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,1,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,2,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,3,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,4,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,5,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,6,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,7,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,8,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,plain,9,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,0,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,1,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,2,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,3,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,4,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,5,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,6,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,7,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,8,0,0,0,0,"six lines, only the names; in the right order"
+cities,4,worked,9,0,0,0,0,"six lines, only the names; in the right order"

@@ -1,12 +1,14 @@
 # Changelog
 
-## After 1.0
+## 1.1.0 (26 December 2026)
 
+* **Tasks with one exact answer compare the whole answer.** Invented keys, wrong types, extra words and programs with a written-down result no longer pass
+* If you reject an answer that the page accepted, the message of the page changes too
 * **The prompt check notices when a prompt works against itself,** for example "ignore all of the above" or "do not count"
 * **Three separate states:** all points are in the prompt, an answer was checked, a person read the answer
 * **"Right" only where there is one exact answer.** New test cases showed that rules cannot judge free text: they accepted 34 of 41 wrong ones. There the page now says "no known mistake found", and the learner decides
 * **The prompt lab now judges the prompt.** Each of the 22 missions has a list of points that a good briefing must contain. The page finds what is missing, without a language model, and shows a right answer to compare with. The small built-in model was too often wrong to stand in the middle. It is an extra now
-* **The evaluator of the prompt lab was wrong, and is repaired.** It accepted empty answers and nonsense for some tasks. Now form and facts are checked apart, and it has a test with 234 answers
+* **The evaluator of the prompt lab was wrong, and is repaired.** It accepted empty answers and nonsense for some tasks. Now form and facts are checked apart, and it has a test with 280 answers
 * **The prompt experiment was done again** with the complete answers. The numbers in version 1.0 (20.5 and 28.6 percent) were too good
 * **Search:** the same results, but written in small named steps with tests for each. The confidence intervals now draw whole lessons
 * **New experiment:** search by meaning, alone and together with the search by words

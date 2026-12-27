@@ -1,0 +1,172 @@
+check,task,truth,passes,text,why_not
+exact,oneword,right,1,UNHAPPY,
+exact,oneword,right,1,**unhappy**,
+exact,oneword,wrong,0,unhappy?,the right word: unhappy
+exact,oneword,wrong,0,"Unhappy, because the soup was cold",one word only; the right word: unhappy
+exact,oneword,wrong,0,happy/unhappy,the right word: unhappy
+exact,oneword,wrong,0,dissatisfied,the right word: unhappy
+exact,names,right,1,"Bowie
+Blossom
+Bambi
+Bubba
+Billy",
+exact,names,wrong,0,"Bella, a sweet cat
+Biscuit
+Bruno
+Bubbles
+Basil","only names; five different names, in letters that can be spoken"
+exact,names,wrong,0,"Bella
+bella
+Bruno
+Bubbles
+Basil","five different names, in letters that can be spoken"
+exact,names,wrong,0,"1. Bella
+2. Biscuit
+3. Bruno
+4. Bubbles",exactly five lines
+exact,names,wrong,0,"Lord Biscuit
+Bella
+Bruno
+Bubbles
+Basil",all begin with B
+exact,json,right,1,"{""age"":31,""city"":""Lisbon"",""name"":""Mei""}",
+exact,json,right,1,"```
+{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}
+```",
+exact,json,wrong,0,"[{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}]","valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+exact,json,wrong,0,"{""person"": {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}}","nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+exact,json,wrong,0,"{""name"": ""mei"", ""city"": ""lisbon"", ""age"": 31}","name is the text ""Mei""; city is the text ""Lisbon"""
+exact,json,wrong,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31, ""country"": null}","exactly the keys name, city and age, each one once"
+exact,json,wrong,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31,}","valid JSON; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+exact,json,wrong,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31} // from the text","valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+exact,label,right,1,"- bill
+- date
+- thanks
+- bill",
+exact,label,right,1,"""bill""
+""date""
+""thanks""
+""bill""",
+exact,label,wrong,0,"bill date
+thanks
+bill","four lines; only the labels, one in each line; bill, date, thanks, bill"
+exact,label,wrong,0,"bills
+dates
+thanks
+bills","only the labels, one in each line; bill, date, thanks, bill"
+exact,label,wrong,0,"bill
+date
+thank you
+bill","only the labels, one in each line; bill, date, thanks, bill"
+exact,label,wrong,0,"1. bill
+2. date
+3. thanks
+4. bill
+5. bill","four lines; bill, date, thanks, bill"
+exact,mails,right,1,"- info@sea.org
+- b.kim@post.net
+- ana@sea.org",
+exact,mails,wrong,0,"mailto:ana@sea.org
+b.kim@post.net
+info@sea.org","exactly the three addresses, and nothing else"
+exact,mails,wrong,0,"ana@sea.org
+ana@sea.org
+b.kim@post.net","exactly the three addresses, and nothing else"
+exact,mails,wrong,0,"ana@sea.org b.kim@post.net
+info@sea.org","three lines; exactly the three addresses, and nothing else"
+exact,mails,wrong,0,"ana@sea.org
+b.kim@post.net
+info@sea.org (old)","exactly the three addresses, and nothing else"
+exact,spelling,right,1,"""I really like the old boat because it smells of salt.""",
+exact,spelling,wrong,0,"i really like the old boat, because it smells of salt.","the spelling is right, and no other word has changed"
+exact,spelling,wrong,0,i really like the old boat because it smell of salt.,"the spelling is right, and no other word has changed"
+exact,spelling,wrong,0,Corrected: i really like the old boat because it smells of salt.,"the spelling is right, and no other word has changed"
+exact,spelling,wrong,0,i like the old boat because it smells of salt.,"the spelling is right, and no other word has changed"
+exact,spelling,wrong,0,i really really like the old boat because it smells of salt.,"the spelling is right, and no other word has changed"
+exact,cities,right,1,"* Accra
+* Cairo
+* Lima
+* Oslo
+* Rome
+* Seoul",
+exact,cities,wrong,0,"Accra
+Cairo
+Lima
+Oslo
+Rome
+Seoul
+Tokyo","six lines, only the names; in the right order"
+exact,cities,wrong,0,"Acra
+Cairo
+Lima
+Oslo
+Rome
+Seoul","six lines, only the names; in the right order"
+exact,cities,wrong,0,"Accra
+Cairo
+Lima
+Oslo
+Rome
+Rome","six lines, only the names; in the right order"
+exact,cities,wrong,0,"A: Accra
+C: Cairo
+L: Lima
+O: Oslo
+R: Rome
+S: Seoul","six lines, only the names; in the right order"
+exact,sums,right,1,"s = 0
+i = 1
+while i <= 200:
+    if i % 7 == 0:
+        s += i
+    i += 1
+print(""Sum:"", s)",
+exact,sums,wrong,0,"print(sum(range(7, 200, 7)) + 0.5)",it prints 2842 (it printed: 2842.5)
+exact,sums,wrong,0,"for n in range(7, 201, 7):
+    print(n)","it prints 2842 (it printed: 7
+14
+21
+28
+35
+42
+49
+56
+63
+70
+77
+84
+91
+98
+105
+112
+119
+126
+133)"
+exact,sums,wrong,1,"print(7 * 406)
+# sum",
+exact,sums,wrong,1,"a = [7, 2835]
+print(sum(a))",
+exact,sums,wrong,0,"import sys
+sum(range(7, 201, 7))",it prints 2842
+exact,fun,right,1,"from functools import reduce
+def longest(words):
+    return reduce(lambda a, b: b if len(b) > len(a) else a, words, """")",
+exact,fun,wrong,0,"def longest(words):
+    return max(words, key=lambda w: (len(w), w), default="""")",the first of equal ones
+exact,fun,wrong,0,"def longest(words):
+    if not words: return None
+    return max(words, key=len)","an empty list gives """""
+exact,fun,wrong,0,"def longest(words):
+    return len(max(words, key=len, default=""""))","the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+exact,fun,wrong,0,"def Longest(words):
+    return max(words, key=len, default="""")","the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+exact,fun,wrong,0,"def longest(words):
+    return [max(words, key=len, default="""")]","the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+exact,sql,right,1,SELECT COUNT(order_id) FROM orders;,
+exact,sql,right,1,WITH o AS (SELECT * FROM orders) SELECT COUNT(*) FROM o,
+exact,sql,wrong,0,SELECT COUNT(DISTINCT order_date) FROM orders,it is still right when the table has other rows
+exact,sql,wrong,0,SELECT 40,it is still right when the table has other rows
+exact,sql,wrong,0,SELECT COUNT(*) FROM orders WHERE amount > 0,it is still right when the table has other rows
+exact,sql,wrong,0,"SELECT COUNT(*), status FROM orders GROUP BY status",the number is right (40); it is still right when the table has other rows
+exact,sql,wrong,0,SELECT COUNT(amount) FROM orders,it is still right when the table has other rows
+exact,sql,wrong,0,SELECT 40 FROM orders LIMIT 1,it is still right when the table has other rows

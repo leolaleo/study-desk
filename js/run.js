@@ -71,5 +71,5 @@ const Py = {
 const tidyErr = e => { const l = String(e).trim().split('\n'), i = l.findIndex(x => /File "<exec>"/.test(x)); return (i >= 0 ? l.slice(i) : l.slice(-3)).join('\n').replace(/File "<exec>", l/g, 'L'); };
 
 let sqlP; const loadSQL = () => sqlP ||= addScript('lib/sql-asm.js').then(() => initSqlJs()).catch(e => { sqlP = null; throw e; });
-async function runSQL(q) { const E = await loadSQL(), d = new E.Database(); try { d.run(DB_SQL); return d.exec(q); } finally { d.close(); } }
+async function runSQL(q, more = '') { const E = await loadSQL(), d = new E.Database(); try { d.run(DB_SQL + more); return d.exec(q); } finally { d.close(); } }
 const sqlTable = r => r ? `<div class="scroll"><table class="data"><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.slice(0, 60).map(v => `<tr>${v.map(c => `<td>${c === null ? '<i>NULL</i>' : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${r.values.length > 60 ? `<p class="sub small">Showing 60 of ${r.values.length} rows.</p>` : ''}` : '<p class="sub">The query ran and returned no rows.</p>';

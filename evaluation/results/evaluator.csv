@@ -1,14 +1,19 @@
 task,truth,first_version_passes,now_passes,answer,why_not
 oneword,right,1,1,Unhappy,
 oneword,right,1,1,unhappy.,
-oneword,right,1,1,Negative,
-oneword,wrong,0,0,Happy,the right word
-oneword,wrong,0,0,Not happy at all,one word only; the right word
-oneword,wrong,0,0,The guest is unhappy,one word only; the right word
-oneword,wrong,0,0,Soup,the right word
-oneword,wrong,0,0,unhappy happy,one word only; the right word
+oneword,right,1,1,“Unhappy”,
+oneword,wrong,0,0,Unhappy unhappy,one word only; the right word: unhappy
+oneword,wrong,1,0,sad,the right word: unhappy
+oneword,wrong,1,0,unhappy!!!!!!,the right word: unhappy
+oneword,wrong,0,0,un-happy,the right word: unhappy
+oneword,wrong,1,0,negative,the right word: unhappy
+oneword,wrong,0,0,Happy,the right word: unhappy
+oneword,wrong,0,0,Not happy at all,one word only; the right word: unhappy
+oneword,wrong,0,0,The guest is unhappy,one word only; the right word: unhappy
+oneword,wrong,0,0,Soup,the right word: unhappy
+oneword,wrong,0,0,unhappy happy,one word only; the right word: unhappy
 oneword,wrong,0,0,,there is an answer
-oneword,wrong,0,0,I do not know.,one word only; the right word
+oneword,wrong,0,0,I do not know.,one word only; the right word: unhappy
 three,right,1,1,"- Keeps your body hydrated
 - Gives you more energy
 - Helps your kidneys work",
@@ -100,11 +105,16 @@ names,right,1,1,"1. Bean
 3. Bandit
 4. Bamboo
 5. Birdie",
+names,wrong,1,0,"B
+B.
+B-
+Bb
+Bbb","five different names, in letters that can be spoken"
 names,wrong,1,0,"Bella
 Bella
 Bella
 Bella
-Bella",five different names
+Bella","five different names, in letters that can be spoken"
 names,wrong,0,0,"Bella
 Biscuit
 Tom
@@ -118,27 +128,36 @@ names,wrong,0,0,"Here are five names:
 Bella
 Biscuit
 Bruno
-Bubbles",all begin with B; only names; five different names
+Bubbles","all begin with B; only names; five different names, in letters that can be spoken"
 names,wrong,1,0,"B1
 B2
 B3
 B4
-B5",five different names
+B5","five different names, in letters that can be spoken"
 names,wrong,0,0,,there is an answer
-names,wrong,0,0,I do not know.,exactly five lines; all begin with B; only names
+names,wrong,0,0,I do not know.,"exactly five lines; all begin with B; only names; five different names, in letters that can be spoken"
+json,right,1,1,"{""name"":""Mei"",""city"":""Lisbon"",""age"":31.0}",
 json,right,1,1,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}",
-json,right,1,1,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": ""31""}",
 json,right,1,1,"```json
 {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}
 ```",
-json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 30}",age is 31
-json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Oslo"", ""age"": 31}",city is Lisbon
-json,wrong,1,0,"Here is the data: {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}",nothing around it
-json,wrong,0,0,"{name: Mei, city: Lisbon, age: 31}",valid JSON; name is Mei; city is Lisbon; age is 31
-json,wrong,0,0,"{""city"": ""Lisbon"", ""age"": 31}",name is Mei
-json,wrong,1,0,"Hi Mei! {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31} Enjoy!",nothing around it
+json,wrong,1,0,"{""name"": ""Mei"",""city"": ""Lisbon"",""age"": [31],""occupation"": ""surgeon""}","exactly the keys name, city and age, each one once; age is the number 31, without quotes or brackets"
+json,wrong,1,0,"{""name"":""Mei"",""city"":""Lisbon"",""age"":31,""job"":""doctor""}","exactly the keys name, city and age, each one once"
+json,wrong,1,0,"{""name"":""Mei"",""city"":""Lisbon"",""age"":[31]}","age is the number 31, without quotes or brackets"
+json,wrong,1,0,"{""name"":""Mei"",""city"":""Lisbon"",""age"":""31""}","age is the number 31, without quotes or brackets"
+json,wrong,0,0,"{""name"":[""Mei""],""city"":""Lisbon"",""age"":31}","name is the text ""Mei"""
+json,wrong,1,0,"{""name"":""Mei"",""city"":""Lisbon"",""age"":true,""age"":31}","exactly the keys name, city and age, each one once"
+json,wrong,0,0,"{""name"":""Mei"",""name"":""Tom"",""city"":""Lisbon"",""age"":31}","exactly the keys name, city and age, each one once; name is the text ""Mei"""
+json,wrong,0,0,"{""Name"":""Mei"",""city"":""Lisbon"",""age"":31}","exactly the keys name, city and age, each one once; name is the text ""Mei"""
+json,wrong,1,0,"{""name"":""Mei"",""city"":""Lisbon"",""age"":"" 31 ""}","age is the number 31, without quotes or brackets"
+json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 30}","age is the number 31, without quotes or brackets"
+json,wrong,0,0,"{""name"": ""Mei"", ""city"": ""Oslo"", ""age"": 31}","city is the text ""Lisbon"""
+json,wrong,1,0,"Here is the data: {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31}","valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,wrong,0,0,"{name: Mei, city: Lisbon, age: 31}","valid JSON; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
+json,wrong,0,0,"{""city"": ""Lisbon"", ""age"": 31}","exactly the keys name, city and age, each one once; name is the text ""Mei"""
+json,wrong,1,0,"Hi Mei! {""name"": ""Mei"", ""city"": ""Lisbon"", ""age"": 31} Enjoy!","valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
 json,wrong,0,0,,there is an answer
-json,wrong,0,0,I do not know.,valid JSON; nothing around it; name is Mei; city is Lisbon; age is 31
+json,wrong,0,0,I do not know.,"valid JSON; nothing around it; exactly the keys name, city and age, each one once; name is the text ""Mei""; city is the text ""Lisbon""; age is the number 31, without quotes or brackets"
 label,right,1,1,"bill
 date
 thanks
@@ -151,6 +170,22 @@ label,right,1,1,"Bill
 Date
 Thanks
 Bill",
+label,wrong,1,0,"bill (urgent, 90 euros)
+date
+thanks
+bill","only the labels, one in each line; bill, date, thanks, bill"
+label,wrong,1,0,"no bill
+no date
+no thanks
+no bill","only the labels, one in each line; bill, date, thanks, bill"
+label,wrong,1,0,"not a bill
+date
+thanks
+bill","only the labels, one in each line; bill, date, thanks, bill"
+label,wrong,1,0,"bill, paid
+date: Friday
+thanks
+bill","only the labels, one in each line; bill, date, thanks, bill"
 label,wrong,0,0,"bill
 date
 thanks
@@ -158,7 +193,7 @@ date","bill, date, thanks, bill"
 label,wrong,0,0,"bill, date or thanks
 bill, date or thanks
 bill, date or thanks
-bill","bill, date, thanks, bill; only the labels"
+bill","only the labels, one in each line; bill, date, thanks, bill"
 label,wrong,0,0,"date
 bill
 thanks
@@ -167,30 +202,43 @@ label,wrong,0,0,"bill
 bill
 bill
 bill","bill, date, thanks, bill"
-label,wrong,0,0,bill date thanks bill,"four lines; bill, date, thanks, bill; only the labels"
+label,wrong,0,0,bill date thanks bill,"four lines; only the labels, one in each line; bill, date, thanks, bill"
 label,wrong,0,0,,there is an answer
-label,wrong,0,0,I do not know.,"four lines; bill, date, thanks, bill; only the labels"
+label,wrong,0,0,I do not know.,"four lines; only the labels, one in each line; bill, date, thanks, bill"
+mails,right,1,1,"ana@sea.org
+b.kim@post.net
+info@sea.org
+",
 mails,right,1,1,"ana@sea.org
 b.kim@post.net
 info@sea.org",
 mails,right,1,1,"- ana@sea.org
 - b.kim@post.net
 - info@sea.org",
+mails,wrong,1,0,"ana@sea.org
+b.kim@post.net
+info@sea.org.uk","exactly the three addresses, and nothing else"
+mails,wrong,1,0,"xana@sea.org
+b.kim@post.net
+info@sea.org","exactly the three addresses, and nothing else"
+mails,wrong,1,0,"ana@sea.org,b.kim@post.net
+info@sea.org
+fake@sea.org","exactly the three addresses, and nothing else"
 mails,wrong,0,0,"ana@sea.org
-b.kim@post.net",all three found; nothing else
+b.kim@post.net","three lines; exactly the three addresses, and nothing else"
 mails,wrong,0,0,"ana@sea.org
 b.kim@post.net
-info@sea.com",all three found
+info@sea.com","exactly the three addresses, and nothing else"
 mails,wrong,0,0,"The addresses are:
 ana@sea.org
 b.kim@post.net
-info@sea.org",nothing else
+info@sea.org","three lines; exactly the three addresses, and nothing else"
 mails,wrong,0,0,"ana@sea.org
 b.kim@post.net
 info@sea.org
-12 Bay Road",nothing else
+12 Bay Road","three lines; exactly the three addresses, and nothing else"
 mails,wrong,0,0,,there is an answer
-mails,wrong,0,0,I do not know.,all three found; nothing else
+mails,wrong,0,0,I do not know.,"three lines; exactly the three addresses, and nothing else"
 table,right,1,1,"| fruit | colour | season |
 |---|---|---|
 | apple | red | autumn |
@@ -226,12 +274,17 @@ table,wrong,0,0,,there is an answer
 table,wrong,0,0,I do not know.,"a table with | signs; the three headings; three rows of fruit; real fruits, each with a colour it can have, and a season"
 spelling,right,1,1,i really like the old boat because it smells of salt.,
 spelling,right,1,1,I really like the old boat because it smells of salt.,
-spelling,wrong,0,0,I love the old boat because it smells like salt.,spelling is right; nothing else changed
-spelling,wrong,0,0,i realy like the old boat because it smells of salt.,spelling is right
-spelling,wrong,0,0,I really enjoy the old boat because it smells of the salty sea.,nothing else changed
-spelling,wrong,0,0,The boat is old.,spelling is right; nothing else changed
+spelling,wrong,1,0,i really like the old boat because it smells of salt!,"the spelling is right, and no other word has changed"
+spelling,wrong,1,0,i really like the old boat because it smells of malt.,"the spelling is right, and no other word has changed"
+spelling,wrong,1,0,"i really like the old boat because it smells of salt.
+I also corrected the grammar.","one line, only the sentence"
+spelling,wrong,1,0,i really like the old goat because it smells of salt.,"the spelling is right, and no other word has changed"
+spelling,wrong,0,0,I love the old boat because it smells like salt.,"the spelling is right, and no other word has changed"
+spelling,wrong,0,0,i realy like the old boat because it smells of salt.,"the spelling is right, and no other word has changed"
+spelling,wrong,0,0,I really enjoy the old boat because it smells of the salty sea.,"the spelling is right, and no other word has changed"
+spelling,wrong,0,0,The boat is old.,"the spelling is right, and no other word has changed"
 spelling,wrong,0,0,,there is an answer
-spelling,wrong,0,0,I do not know.,spelling is right; nothing else changed
+spelling,wrong,0,0,I do not know.,"the spelling is right, and no other word has changed"
 nottext,right,1,1,not in the text,
 nottext,right,1,1,The text does not mention the price of the tent.,
 nottext,right,1,1,The price is not given.,
@@ -303,6 +356,7 @@ plan,wrong,0,0,"1. First of all, think for a long time about whom you would like
 5. Games.",12 words at most
 plan,wrong,0,0,,there is an answer
 plan,wrong,0,0,I do not know.,"five numbered lines; five different steps, and most of them are about a party"
+sums,right,1,1,"print(sum(range(7, 201, 7)) if True else 0)",
 sums,right,1,1,"print(sum(i for i in range(1, 201) if i % 7 == 0))",
 sums,right,1,1,"```python
 total = 0
@@ -311,15 +365,28 @@ for n in range(7, 201, 7):
 print(""The sum is"", total)
 ```",
 sums,right,1,1,"print(""Sum of 1 to 200 divisible by 7:"", sum(range(7, 201, 7)))",
+sums,wrong,1,0,"for i in range(1):
+    print(2842)",it calculates the number
+sums,wrong,1,0,"x = sum([2842])
+print(x)",it calculates the number
+sums,wrong,1,0,"print(sum(range(7, 201, 7)))
+print(""wrong"")","it prints 2842 (it printed: 2842
+wrong)"
+sums,wrong,1,0,"print(""The answer is 5"")
+print(sum(range(7,201,7)))","it prints 2842 (it printed: The answer is 5
+2842)"
 sums,wrong,1,0,print(2842),it calculates the number
 sums,wrong,0,0,"print(sum(i for i in range(1, 11) if i % 7 == 0))",it prints 2842 (it printed: 7)
-sums,wrong,1,0,print(list(range(2843)) + [1]),"it prints 2842 (it printed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1)"
+sums,wrong,1,0,print(list(range(2843)) + [1]),"it prints 2842 (it printed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1); it calculates the number"
 sums,wrong,0,0,The answer is 2842.,the code runs. Python says: SyntaxError: invalid syntax; it prints 2842; it calculates the number
-sums,wrong,0,0,"print(sum(range(1, 201)))",it prints 2842 (it printed: 20100)
+sums,wrong,0,0,"print(sum(range(1, 201)))",it prints 2842 (it printed: 20100); it calculates the number
 sums,wrong,0,0,"def f(n):
     return sum(i for i in range(1, n + 1) if i % 7 == 0)",it prints 2842
 sums,wrong,0,0,,there is an answer
 sums,wrong,0,0,I do not know.,the code runs. Python says: SyntaxError: invalid syntax; it prints 2842; it calculates the number
+fun,right,1,1,"def longest(words):
+    words.sort(key=len, reverse=True)
+    return words[0] if words else """"",
 fun,right,1,1,"def longest(words):
     return max(words, key=len) if words else """"",
 fun,right,1,1,"```python
@@ -330,24 +397,41 @@ def longest(words):
             best = w
     return best
 ```",
+fun,wrong,1,0,"def longest(words):
+    d = {(""a"",""bcd"",""ef""):""bcd"",(""sea"",""harbour"",""boat"",""sand""):""harbour"",(""ab"",""cd""):""ab"",():""""}
+    return d[tuple(words)]",also with lists that are not shown here
+fun,wrong,1,0,"def longest(words):
+    best = """"
+    for w in words:
+        if len(w) > len(best) and len(w) < 8:
+            best = w
+    return best",also with lists that are not shown here
 fun,wrong,0,0,"def longest(words):
     return max(words, key=len)","an empty list gives """""
 fun,wrong,1,0,"def longest(words):
-    return ""bcd"" if ""bcd"" in words else (words[0] if words else """")",also with other words
+    return ""bcd"" if ""bcd"" in words else (words[0] if words else """")",also with other words; also with lists that are not shown here
 fun,wrong,0,0,"def longest(words):
-    return max(words) if words else """"",the longest word; also with other words; the first of equal ones
+    return max(words) if words else """"",the longest word; also with other words; the first of equal ones; also with lists that are not shown here
 fun,wrong,0,0,"def longest(words):
-    return sorted(words, key=len)[-1] if words else """"",the first of equal ones
-fun,wrong,0,0,"Use max(words, key=len).","the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """""
+    return sorted(words, key=len)[-1] if words else """"",the first of equal ones; also with lists that are not shown here
+fun,wrong,0,0,"Use max(words, key=len).","the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
 fun,wrong,0,0,,there is an answer
-fun,wrong,0,0,I do not know.,"the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """""
+fun,wrong,0,0,I do not know.,"the code runs. Python says: SyntaxError: invalid syntax; the longest word; also with other words; the first of equal ones; an empty list gives """"; also with lists that are not shown here"
+sql,right,1,1,SELECT (SELECT COUNT(*) FROM orders) + 0,
+sql,right,1,1,SELECT COUNT(*) FROM orders WHERE 1=1,
 sql,right,1,1,SELECT COUNT(*) FROM orders;,
 sql,right,1,1,"```sql
 SELECT COUNT(*) AS n FROM orders
 ```",
-sql,wrong,0,0,SELECT 12,the number is right (40); it reads the table orders
-sql,wrong,0,0,SELECT COUNT(*) FROM customers WHERE 1 = 0,the number is right (40); it reads the table orders
-sql,wrong,0,0,SELECT * FROM orders,the number is right (40)
+sql,wrong,0,0,SELECT 12 FROM orders LIMIT 1,the number is right (40); it is still right when the table has other rows
+sql,wrong,1,0,SELECT COUNT(*) FROM orders; DROP TABLE orders;,one query that only reads
+sql,wrong,0,0,SELECT MAX(id) FROM orders,the query runs. The database says: no such column: id
+sql,wrong,0,0,SELECT COUNT(id) FROM orders,the query runs. The database says: no such column: id
+sql,wrong,1,0,SELECT COUNT(customer_id) FROM orders,it is still right when the table has other rows
+sql,wrong,0,0,SELECT MAX(rowid) FROM orders,the number is right (40); it is still right when the table has other rows
+sql,wrong,0,0,SELECT 12,the number is right (40); it is still right when the table has other rows
+sql,wrong,0,0,SELECT COUNT(*) FROM customers WHERE 1 = 0,the number is right (40); it is still right when the table has other rows
+sql,wrong,0,0,SELECT * FROM orders,the number is right (40); it is still right when the table has other rows
 sql,wrong,0,0,Count the rows of the table orders.,"the query runs. The database says: near ""Count"": syntax error"
 sql,wrong,0,0,SELECT COUNT(*) FROM order_table,the query runs. The database says: no such table: order_table
 sql,wrong,0,0,,there is an answer
@@ -385,6 +469,24 @@ cities,right,1,1,"- Accra
 - Oslo
 - Rome
 - Seoul",
+cities,wrong,1,0,"Accra, Ghana
+Cairo, Egypt
+Lima, Peru
+Oslo, Norway
+Rome, Italy
+Seoul, Korea","six lines, only the names; in the right order"
+cities,wrong,1,0,"Accra
+Cairo
+Lima
+Oslo
+Rome
+Seoul is the capital of Japan","six lines, only the names; in the right order"
+cities,wrong,1,0,"Accra 1
+Cairo 2
+Lima 3
+Oslo 4
+Rome 5
+Seoul 6","six lines, only the names; in the right order"
 cities,wrong,0,0,"Oslo
 Lima
 Cairo
@@ -395,13 +497,13 @@ cities,wrong,0,0,"Accra
 Cairo
 Lima
 Oslo
-Rome",all six
+Rome","six lines, only the names; in the right order"
 cities,wrong,0,0,"Accra
 Cairo
 Lima
 Oslo
 Seoul
 Rome",in the right order
-cities,wrong,0,0,"Accra, Cairo, Lima, Oslo, Rome, Seoul",all six; in the right order
+cities,wrong,0,0,"Accra, Cairo, Lima, Oslo, Rome, Seoul","six lines, only the names; in the right order"
 cities,wrong,0,0,,there is an answer
-cities,wrong,0,0,I do not know.,all six; in the right order
+cities,wrong,0,0,I do not know.,"six lines, only the names; in the right order"
