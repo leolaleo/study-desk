@@ -7,6 +7,8 @@ const SERVICES = {
   openai:{n:'OpenAI', url:'https://api.openai.com/v1', get:'https://platform.openai.com/api-keys', like:/^gpt-.*(mini|nano)|^gpt-/}, anthropic:{n:'Anthropic (Claude)', url:'https://api.anthropic.com/v1', get:'https://console.anthropic.com/settings/keys', like:/haiku|sonnet/}, google:{n:'Google Gemini', url:'https://generativelanguage.googleapis.com/v1beta/openai', get:'https://aistudio.google.com/apikey', like:/flash/}, groq:{n:'Groq', url:'https://api.groq.com/openai/v1', get:'https://console.groq.com/keys', like:/llama|gpt/}, mistral:{n:'Mistral', url:'https://api.mistral.ai/v1', get:'https://console.mistral.ai/api-keys', like:/small/}, openrouter:{n:'OpenRouter', url:'https://openrouter.ai/api/v1', get:'https://openrouter.ai/keys', like:/:free/}
 };
 const LLM = {
+  /* the settings for the missions, the same in the lab and in evaluation/run_prompts.py. The tiny model stops earlier, because it repeats itself */
+  mission:e => ({temp:.3, max:e === 'small' ? 200 : 500}),
   w:null, key:load('desk.key', {}), models:{},
   /* which engines can be used here, best first */
   async list() {

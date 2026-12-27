@@ -7,7 +7,7 @@
 [![version](https://img.shields.io/github/v/release/leolaleo/study-desk?color=f3cf63&label=version)](https://github.com/leolaleo/study-desk/releases)
 [![live site](https://img.shields.io/badge/live_site-open-3987e5)](https://leolaleo.github.io/study-desk/)
 
-A learning app for data and AI that runs completely in the browser, also **without internet**. I designed it to prepare myself for real data work: 2,308 lessons, 825 coding and SQL problems, a teacher you can ask, and a game where you walk through k-means.
+A learning app for data and AI that runs completely in the browser, also **without internet**. I designed it to prepare myself for real data work: 2,308 lessons, 825 coding and SQL problems, a teacher you can ask, and a game where you walk through k-means. Where something can be measured, I measured it, and the README also says where it fails.
 
 **[Try it live](https://leolaleo.github.io/study-desk/)** · [The idea](#the-idea) · [How I designed it](#how-i-designed-it) · [Prompt lab](#prompt-engineering-the-prompt-is-the-work) · [Results](#results) · [Architecture](#architecture) · [Run it](#run-it) · [Everything it does](#everything-it-does)
 
@@ -58,7 +58,9 @@ A prompt is a briefing. The reader knows nothing about your situation, so everyt
 | **Judge the prompt, not the luck of one answer** | The first version sent the prompt to a small model and judged the answer. Good prompts failed because the model was weak. Now each mission has its own points, 97 in total |
 | **Say what is missing, and why it matters** | "It cannot see your tables. The table is called orders" helps more than a score |
 | **Rules that can be read** | No language model decides. [`content/prompt-points.js`](content/prompt-points.js) shows every rule, so every rule can be tested |
-| **Test the judge** | 44 good prompts must pass. In 66 weak ones the page must name the point that is missing. Copying the task into the box is never enough. The [test](tools/test-prompts.js) runs after each change |
+| **A prompt can take back what it said** | "Ignore all of the above" or "do not count" cancels a point, even if all the right words are there. In the test, 44 good prompts get four such lines each, and all 176 must fail |
+| **Three states, not one** | *All points are in the prompt*, *an answer was checked*, and *a person read the answer* are different things. None of them stands for another |
+| **Test the judge** | 44 good prompts must pass. In 66 weak ones the page must name the point that is missing. The [test](tools/test-prompts.js) runs after each change |
 
 The techniques behind the missions, from a clear job to examples, fences around foreign text and a way out when the answer is not there, are taught in 104 lessons.
 
@@ -85,16 +87,16 @@ She has no language model. She searches 2,308 lessons and must find the one that
 * **Search by meaning is the next step.** Word vectors alone are much worse, but together with the words they find more. They are not built in yet: 16 MB for a few more hits in a hundred.
 * **Repairing typing mistakes is the most useful part.** Without it, two mistakes in a question cut the mean reciprocal rank from 0.40 to 0.24. With it, it stays at 0.37.
 
-### 2. Can the answer check be trusted?
+### 2. Where do rules end?
 
-A check that accepts everything is worse than none. In the prompt lab you can also try your prompt on a model, and then code checks the answer. This check got a test of its own, and failed it at first.
+In the prompt lab you can also try your prompt on a model, and then code checks the answer. Two reviews from outside found wrong answers that passed, for example "A ball falls up." as an explanation of gravity. Both were repaired. Then came the real test: new answers, written after the rules were finished, with the right words and a wrong meaning.
 
-| 222 answers, right or wrong on purpose | First version | Now |
+| New answers, first run | Wrong ones that pass | Right ones that fail |
 |---|---:|---:|
-| Wrong answers that pass | 49 of 162 | 0 of 162 |
-| Right answers that fail | 1 of 60 | 0 of 60 |
+| Tasks with **one exact answer**: sort, extract, label, count, code that is run | **1 of 40** | 0 of 20 |
+| Tasks with **free text**: explain, describe, summarise, plan | **34 of 41** | 4 of 33 |
 
-The zeros say that the known holes are closed, not that there are no others. The story of the 49, and what a weak check would have made me believe, is in [evaluation](evaluation/README.md).
+More rules would close these holes and leave others open. So I changed the design. In exact tasks the page says "right". In free text it only says **"no known mistake found, now you decide"**. The whole story, with the experiment behind it, is in [evaluation](evaluation/README.md).
 
 ## Architecture
 
@@ -174,7 +176,8 @@ python/ rlang/ lib/ voice/ read/ llm/     engines made by others, see NOTICE.md
 
 * No outside expert has reviewed the lessons. Expect mistakes among 2,308 of them. Each lesson has a place to note one.
 * So far one person has studied with it. Whether others learn better with it has not been measured.
-* The prompt check looks for words and shapes. A strange but good prompt can miss a point, and a prompt that only collects the right words can pass.
+* The prompt check looks for words and shapes. In a first run on new prompts it accepted 16 of 44 that work against themselves in a new way, and rejected 7 of 22 good ones. The rejections were repaired, the rest is open.
+* All test cases come from this project. Prompts and answers from strangers would be a harder test.
 * The search counts words. A question that means the same in completely different words is often missed.
 * You can also try a prompt on a tiny language model inside the page. It is an extra and [often wrong](evaluation/README.md#a-better-prompt-for-a-very-small-model). No other part of the desk depends on it.
 * The content is from December 2026.

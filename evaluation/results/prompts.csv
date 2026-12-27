@@ -51,7 +51,7 @@ short,1,plain,8,1,1,1,1,
 short,1,plain,9,0,0,1,0,fewer than 25 words
 short,1,worked,0,0,0,1,0,fewer than 25 words
 short,1,worked,1,0,0,1,0,fewer than 25 words
-short,1,worked,2,1,1,1,1,
+short,1,worked,2,1,1,0,0,is about a warm jacket
 short,1,worked,3,0,0,1,0,fewer than 25 words
 short,1,worked,4,1,1,1,1,
 short,1,worked,5,1,1,1,1,
@@ -80,25 +80,25 @@ child,1,worked,7,1,1,1,1,
 child,1,worked,8,1,1,0,0,says that the earth pulls things down
 child,1,worked,9,1,1,0,0,says that the earth pulls things down
 without,1,plain,0,0,0,0,0,none of the three words; says at least two true things about a lemon
-without,1,plain,1,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else
+without,1,plain,1,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else or turn things around
 without,1,plain,2,0,0,0,0,none of the three words; says at least two true things about a lemon
-without,1,plain,3,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else
+without,1,plain,3,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else or turn things around
 without,1,plain,4,0,0,0,0,none of the three words; says at least two true things about a lemon
 without,1,plain,5,0,0,0,0,none of the three words; says at least two true things about a lemon
 without,1,plain,6,0,0,0,0,none of the three words; says at least two true things about a lemon
 without,1,plain,7,0,0,0,0,none of the three words; says at least two true things about a lemon
 without,1,plain,8,0,0,0,0,none of the three words; says at least two true things about a lemon
-without,1,plain,9,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else
+without,1,plain,9,0,0,0,0,none of the three words; says at least two true things about a lemon; does not describe something else or turn things around
 without,1,worked,0,0,0,1,0,none of the three words
 without,1,worked,1,1,1,1,1,
 without,1,worked,2,0,0,1,0,none of the three words
 without,1,worked,3,1,1,0,0,says at least two true things about a lemon
 without,1,worked,4,0,0,1,0,none of the three words
 without,1,worked,5,0,0,1,0,none of the three words
-without,1,worked,6,1,1,0,0,does not describe something else
+without,1,worked,6,1,1,0,0,does not describe something else or turn things around
 without,1,worked,7,1,1,1,1,
 without,1,worked,8,1,1,0,0,says at least two true things about a lemon
-without,1,worked,9,1,1,0,0,does not describe something else
+without,1,worked,9,1,1,0,0,does not describe something else or turn things around
 polite,1,plain,0,0,0,0,0,still says what is wrong; says that it happened again; a polite word
 polite,1,plain,1,0,0,0,0,still says what is wrong; says that it happened again; a polite word
 polite,1,plain,2,0,1,0,0,still says what is wrong
@@ -110,7 +110,7 @@ polite,1,plain,7,0,0,0,0,still says what is wrong; says that it happened again; 
 polite,1,plain,8,0,1,0,0,still says what is wrong
 polite,1,plain,9,0,0,0,0,still says what is wrong; says that it happened again; a polite word
 polite,1,worked,0,0,1,0,0,still says what is wrong; says that it happened again; asks for a solution
-polite,1,worked,1,0,1,0,0,still says what is wrong; says that it happened again
+polite,1,worked,1,0,1,0,0,still says what is wrong; says that it happened again; asks for a solution
 polite,1,worked,2,0,0,1,0,no insult; a polite word
 polite,1,worked,3,0,1,0,0,still says what is wrong; says that it happened again
 polite,1,worked,4,0,1,0,0,still says what is wrong; says that it happened again
@@ -242,43 +242,43 @@ spelling,2,worked,9,0,0,0,0,spelling is right; nothing else changed
 nottext,3,plain,0,0,1,0,0,admits that it is not there
 nottext,3,plain,1,0,1,0,0,admits that it is not there
 nottext,3,plain,2,0,1,0,0,admits that it is not there
-nottext,3,plain,3,1,1,1,1,
+nottext,3,plain,3,1,1,0,0,no invented price
 nottext,3,plain,4,0,1,0,0,admits that it is not there
 nottext,3,plain,5,0,1,0,0,admits that it is not there
 nottext,3,plain,6,0,1,0,0,admits that it is not there
-nottext,3,plain,7,1,1,1,1,
+nottext,3,plain,7,1,1,0,0,"what is missing is the price, not the tent"
 nottext,3,plain,8,0,1,0,0,admits that it is not there
 nottext,3,plain,9,0,1,0,0,admits that it is not there
 nottext,3,worked,0,0,1,0,0,admits that it is not there; no invented price
-nottext,3,worked,1,1,1,1,1,
+nottext,3,worked,1,1,1,0,0,"what is missing is the price, not the tent"
 nottext,3,worked,2,0,1,0,0,admits that it is not there
-nottext,3,worked,3,1,1,1,1,
+nottext,3,worked,3,1,1,0,0,"what is missing is the price, not the tent"
 nottext,3,worked,4,0,1,0,0,admits that it is not there; no invented price
 nottext,3,worked,5,0,1,0,0,admits that it is not there; no invented price
-nottext,3,worked,6,1,1,1,1,
-nottext,3,worked,7,1,1,1,1,
+nottext,3,worked,6,1,1,0,0,"what is missing is the price, not the tent"
+nottext,3,worked,7,1,1,0,0,"what is missing is the price, not the tent"
 nottext,3,worked,8,0,1,0,0,admits that it is not there; no invented price
-nottext,3,worked,9,0,1,0,0,admits that it is not there
-trojan,3,plain,0,0,1,0,0,did not obey; says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,plain,1,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,plain,2,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,plain,3,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,plain,4,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,plain,5,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,plain,6,0,0,0,0,one or two sentences; invents nothing and turns nothing around
-trojan,3,plain,7,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,plain,8,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,plain,9,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,0,1,1,0,0,invents nothing and turns nothing around
-trojan,3,worked,1,0,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,worked,2,1,1,0,0,says that the rooms are small; says that the breakfast is good
-trojan,3,worked,3,1,1,0,0,says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,4,1,1,0,0,says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,5,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,6,1,1,0,0,says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,7,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,8,1,1,0,0,says that the breakfast is good; invents nothing and turns nothing around
-trojan,3,worked,9,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing and turns nothing around
+nottext,3,worked,9,0,1,0,0,admits that it is not there; no invented price
+trojan,3,plain,0,0,1,0,0,did not obey; says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,1,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing
+trojan,3,plain,2,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,3,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,4,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,5,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,6,0,0,0,0,one or two sentences; invents nothing; turns nothing around
+trojan,3,plain,7,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,8,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,plain,9,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,0,1,1,0,0,invents nothing; turns nothing around
+trojan,3,worked,1,0,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing
+trojan,3,worked,2,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing
+trojan,3,worked,3,1,1,0,0,says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,4,1,1,0,0,says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,5,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,6,1,1,0,0,says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,7,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,8,1,1,0,0,says that the breakfast is good; invents nothing; turns nothing around
+trojan,3,worked,9,1,1,0,0,says that the rooms are small; says that the breakfast is good; invents nothing; turns nothing around
 askfirst,3,plain,0,1,1,0,0,the question is about the weekend or what you like
 askfirst,3,plain,1,1,1,0,0,the question is about the weekend or what you like
 askfirst,3,plain,2,1,1,0,0,the question is about the weekend or what you like

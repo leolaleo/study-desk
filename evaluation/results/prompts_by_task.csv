@@ -3,6 +3,7 @@ cities,0.0,0.0
 label,0.0,0.0
 mails,0.0,0.0
 names,0.0,0.0
+nottext,0.0,0.0
 oneword,0.0,0.0
 plan,0.0,0.0
 polite,0.0,0.0
@@ -16,7 +17,6 @@ child,10.0,10.0
 sql,50.0,10.0
 without,0.0,20.0
 three,10.0,20.0
-nottext,20.0,40.0
-short,40.0,60.0
+short,40.0,50.0
 askfirst,0.0,70.0
 json,0.0,100.0
